@@ -32,7 +32,8 @@ image-processing service.
 - Keyboard controls, fullscreen mode, and a mobile artwork-information drawer
 - Direct links to original Wikimedia Commons and museum records
 - Per-work licensing and attribution documentation
-- A zoomable world story atlas with 10 Japanese myths, folk tales, and urban legends
+- A MapLibre-powered story atlas with 20 myths, folk tales, and urban legends
+  across East Asia, North America, and Africa
 
 ## Viewer controls
 
@@ -65,11 +66,15 @@ scrolled.
 
 ## Story atlas
 
-`/legends.html` places a small set of myths, local tales, and modern urban
-legends on a simplified world map. The initial world view highlights Japan;
-zooming into the archipelago reveals ten mapped story locations. Map markers,
-the story index, filters, and the detail panel share one compact data file, so
-more regions can be added without changing the map interaction.
+`/legends.html` uses MapLibre GL JS with a hosted OpenStreetMap-derived vector
+style. Twenty stories across East Asia, North America, and Africa share one
+coordinate-based data file, while the existing index, category filters, and
+detail panel remain usable without the map. Quick-region controls provide a
+reliable alternative to precise map gestures.
+
+The default style is CARTO Dark Matter. Configure a different MapLibre style
+with `VITE_MAP_STYLE_URL`; the same page then works with another hosted
+OpenStreetMap-derived provider. See `.env.example`.
 
 ## Scaling path
 
@@ -136,7 +141,7 @@ src/
   styles.css            responsive site and viewer styles
   timeline.js           full chronology loading and scroll tracking
   timeline.css          five-era chronology wall
-  legends.js            zoomable world map and story interactions
+  legends.js            MapLibre story map and shared story interactions
   legends.css           map, index, and story-panel styles
 scripts/
   build-catalog.mjs     homepage data, JSON chunks, and search index generation

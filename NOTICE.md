@@ -33,8 +33,21 @@ NASA, or any museum or archive referenced by the project.
 ## Software dependencies
 
 Third-party JavaScript packages remain subject to their own licenses as
-distributed through npm. The project uses Vite, Lucide, and Sharp as
-development or build dependencies.
+distributed through npm. The project uses Vite, Lucide, Sharp, and MapLibre GL
+JS. MapLibre GL JS is distributed under the BSD 3-Clause License.
+
+## Story atlas basemap
+
+The interactive story atlas uses map data derived from OpenStreetMap. Map data
+is © OpenStreetMap contributors and is made available under the Open Database
+License. The default visual style is CARTO Dark Matter. Map and style
+attribution is displayed on the atlas page and must be retained when changing
+providers.
+
+Story descriptions are original curatorial summaries. They refer to myths,
+oral traditions, literary works, and reported modern legends; a plotted point
+identifies a representative region rather than asserting a single historical
+origin.
 
 ## Warranty
 

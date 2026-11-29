@@ -223,19 +223,19 @@ async function testLegends() {
   await wait(50);
 
   assert(
-    document.querySelectorAll("[data-legend-marker]").length === 10,
-    "Legend atlas should render ten map markers"
+    document.querySelectorAll("[data-legend-open]").length === 20,
+    "Legend atlas should render twenty indexed stories"
   );
   assert(
-    document.querySelectorAll("[data-legend-open]").length === 10,
-    "Legend atlas should render ten indexed stories"
+    document.querySelectorAll("[data-map-area]").length === 4,
+    "Legend atlas should expose global and regional map shortcuts"
   );
 
   document.querySelector('[data-legend-filter="urban"]').click();
   await wait(20);
   assert(
-    document.querySelectorAll("[data-legend-open]").length === 1,
-    "Urban legend filter should contain one story"
+    document.querySelectorAll("[data-legend-open]").length === 2,
+    "Urban legend filter should contain two stories"
   );
 
   document.querySelector("[data-legend-open]").click();
@@ -247,10 +247,6 @@ async function testLegends() {
   assert(
     document.querySelector("#legend-panel-title")?.textContent === "裂口女",
     "Story detail should render the selected legend"
-  );
-  assert(
-    document.querySelector("[data-atlas-zoom-readout]")?.textContent !== "100%",
-    "Selecting a story should focus the map"
   );
 }
 

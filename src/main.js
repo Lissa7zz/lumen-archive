@@ -201,12 +201,12 @@ app.innerHTML = `
           <p class="eyebrow">Story Atlas / 历史故事</p>
           <h2 id="story-map-title">传说，也有<br />自己的坐标</h2>
           <p>
-            从高天原的神话到昭和街头的怪谈，把故事放回它们流传的地方。
-            当前先以十则日本传说作为地图样本。
+            从日本列岛、中国江南到北美边境与非洲大陆，把故事放回它们流传的地方。
+            当前以二十则跨地域传说作为地图样本。
           </p>
           <a class="story-map-entry" href="legends.html">
             <span>打开世界异闻地图</span>
-            <strong>日本 · 10 则故事</strong>
+            <strong>全球 · 20 则故事</strong>
             <i data-lucide="arrow-right" aria-hidden="true"></i>
           </a>
         </div>
@@ -224,22 +224,28 @@ app.innerHTML = `
               <path d="M744 319 801 297 857 319 881 357 851 389 789 401 743 373Z"></path>
             </g>
             <path class="story-map-visual__route" d="M170 355 Q434 214 708 259 T817 223"></path>
+            <path class="story-map-visual__route" d="M235 270 Q420 180 820 168"></path>
             <g class="story-map-visual__japan" transform="translate(804 179)">
               <path d="M-13 14-6-4 3 2 16-17 26-7 15 8 2 19-5 34-14 27-8 20Z"></path>
               <circle cx="6" cy="7" r="31"></circle>
               <circle cx="6" cy="7" r="3.5"></circle>
             </g>
             <g class="story-map-visual__points">
+              <circle cx="185" cy="150" r="3"></circle>
+              <circle cx="196" cy="165" r="3"></circle>
+              <circle cx="569" cy="310" r="3"></circle>
+              <circle cx="608" cy="288" r="3"></circle>
+              <circle cx="690" cy="362" r="3"></circle>
               <circle cx="799" cy="196" r="3"></circle>
               <circle cx="807" cy="191" r="3"></circle>
               <circle cx="813" cy="184" r="3"></circle>
               <circle cx="819" cy="176" r="3"></circle>
               <circle cx="822" cy="166" r="3"></circle>
             </g>
-            <text x="680" y="158" class="story-map-visual__label">JAPAN / 日本</text>
+            <text x="660" y="158" class="story-map-visual__label">WORLD / 世界</text>
             <text x="46" y="474" class="story-map-visual__folio">WORLD FOLKLORE INDEX · 01</text>
           </svg>
-          <span class="story-map-visual__count">10<small>STORIES</small></span>
+          <span class="story-map-visual__count">20<small>STORIES</small></span>
           <span class="story-map-visual__action">
             探索地图
             <i data-lucide="arrow-right" aria-hidden="true"></i>
