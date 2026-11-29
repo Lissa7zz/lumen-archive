@@ -17,7 +17,7 @@
     "test": "node scripts/validate-catalog.mjs",
     "test:ui": "node scripts/test-ui.mjs",
     "preview": "vite preview",
-    "prepare:data": "node scripts/build-catalog.mjs",
+    "prepare:data": "node scripts/build-catalog.mjs && node scripts/build-legends.mjs",
     "predev": "npm run prepare:data",
     "prebuild": "npm run prepare:data",
     "prefetch:artworks": "npm run prepare:data",

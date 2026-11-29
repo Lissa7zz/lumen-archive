@@ -14,6 +14,24 @@ const manifest = JSON.parse(
 const searchIndex = JSON.parse(
   await readFile(path.join(root, "public", "data", "search-index.json"), "utf8")
 );
+const legendManifest = JSON.parse(
+  await readFile(
+    path.join(root, "public", "data", "legends", "manifest.json"),
+    "utf8"
+  )
+);
+const legendCatalog = JSON.parse(
+  await readFile(
+    path.join(root, "public", "data", "legends", "catalog.json"),
+    "utf8"
+  )
+);
+const legendSearchIndex = JSON.parse(
+  await readFile(
+    path.join(root, "public", "data", "legends", "search-index.json"),
+    "utf8"
+  )
+);
 const allWorks = [...featuredArtworks, ...world];
 const errors = [];
 
@@ -29,6 +47,19 @@ check(allWorks.length === manifest.total, "Manifest total does not match catalog
 check(
   searchIndex.length === allWorks.length,
   "Search index count does not match catalog"
+);
+check(
+  legendCatalog.length === legendManifest.total,
+  "Legend catalogue count does not match manifest"
+);
+check(
+  legendSearchIndex.length === legendManifest.total,
+  "Legend search index count does not match manifest"
+);
+check(
+  new Set(legendCatalog.map((legend) => legend.id)).size ===
+    legendCatalog.length,
+  "Duplicate legend IDs found"
 );
 for (const era of eras) {
   const actualCount = allWorks.filter(
@@ -74,6 +105,58 @@ check(
   new Set(chunkWorks.map((work) => work.id)).size === allWorks.length,
   "Chunk content contains duplicate or missing IDs"
 );
+
+const legendChunkRecords = [];
+for (const chunk of legendManifest.chunks) {
+  const data = JSON.parse(
+    await readFile(path.join(root, "public", chunk.file), "utf8")
+  );
+  check(Array.isArray(data), `Legend chunk is not an array: ${chunk.file}`);
+  check(
+    data.length === chunk.count,
+    `Legend chunk count mismatch: ${chunk.file}`
+  );
+  legendChunkRecords.push(...data);
+}
+check(
+  legendChunkRecords.length === legendManifest.total,
+  "Legend chunk total does not match manifest"
+);
+check(
+  new Set(legendChunkRecords.map((legend) => legend.id)).size ===
+    legendManifest.total,
+  "Legend chunks contain duplicate or missing IDs"
+);
+
+for (const legend of legendCatalog) {
+  check(
+    Boolean(
+      legend.id &&
+        legend.title &&
+        legend.country &&
+        legend.location &&
+        legend.chunk
+    ),
+    `Missing legend metadata: ${legend.id ?? "unknown"}`
+  );
+  check(
+    Number.isFinite(legend.longitude) &&
+      legend.longitude >= -180 &&
+      legend.longitude <= 180 &&
+      Number.isFinite(legend.latitude) &&
+      legend.latitude >= -90 &&
+      legend.latitude <= 90,
+    `Invalid legend coordinates: ${legend.id}`
+  );
+}
+
+for (const legend of legendChunkRecords) {
+  check(
+    Array.isArray(legend.story) && legend.story.length > 0,
+    `Missing legend story body: ${legend.id}`
+  );
+  check(Boolean(legend.note), `Missing legend source note: ${legend.id}`);
+}
 
 const expectedImages = new Set();
 const validatedImages = [];
@@ -125,6 +208,7 @@ if (errors.length) {
 
 console.log(
   `Catalog OK: ${allWorks.length} works, ${manifest.chunks.length} chunks, ` +
-    `${searchIndex.length} search records, ${artworkFiles.length} images, ` +
+    `${searchIndex.length} search records, ${legendManifest.total} legends, ` +
+    `${legendManifest.chunks.length} legend chunks, ${artworkFiles.length} images, ` +
     `${manifest.minYear}–${manifest.maxYear}.`
 );

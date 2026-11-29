@@ -72,9 +72,18 @@ coordinate-based data file, while the existing index, category filters, and
 detail panel remain usable without the map. Quick-region controls provide a
 reliable alternative to precise map gestures.
 
+The initial page loads only a lightweight catalogue. Story bodies and the
+full-text search index are separate files loaded on demand. MapLibre renders
+story locations through a clustered GeoJSON source rather than one DOM element
+per story, so the same interaction remains practical as the collection grows.
+Search, category, area, and country filters can be combined and are stored in
+the URL.
+
 The default style is CARTO Dark Matter. Configure a different MapLibre style
 with `VITE_MAP_STYLE_URL`; the same page then works with another hosted
-OpenStreetMap-derived provider. See `.env.example`.
+OpenStreetMap-derived provider. `VITE_MAP_STYLE_FALLBACK_URL` defines the
+automatic fallback style used when the primary style cannot be fetched. See
+`.env.example`.
 
 ## Scaling path
 
@@ -135,6 +144,7 @@ Deployable images are written to `public/artworks/`.
 ```text
 src/
   data/artworks.js      artwork records and source links
+  data/legend-taxonomy.js  shared story categories and region shortcuts
   data/legends.js       legend records, places, categories, and story text
   data/world-collection.json  generated CC0 museum records
   main.js               page rendering, search, timeline, and image viewer
@@ -145,9 +155,11 @@ src/
   legends.css           map, index, and story-panel styles
 scripts/
   build-catalog.mjs     homepage data, JSON chunks, and search index generation
+  build-legends.mjs     lightweight legend catalogue, text chunks, and search index
   fetch-artworks.mjs    artwork download and WebP generation
   fetch-cleveland.mjs   CC0 world-art metadata refresh
 public/data/            generated catalogue chunks and search index
+public/data/legends/    generated story catalogue, chunks, and search index
 public/artworks/        local thumbnail, preview, and large images
 ```
 

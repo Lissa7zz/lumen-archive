@@ -62,8 +62,13 @@
 20 则东亚、北美与非洲故事共用一份基于经纬度的数据；原有故事索引、类型筛选和
 详情面板在地图不可用时仍可独立浏览，区域快捷按钮也提供了不依赖精确手势的入口。
 
+页面首次只加载轻量故事目录，正文和全文搜索索引按需读取。地图使用 GeoJSON
+Source 与聚合图层渲染地点，不再为每则故事创建一个 DOM 标记；故事增多后仍可
+保持地图操作顺畅。搜索、类型、地域和国家筛选可以组合，并同步到 URL。
+
 默认底图为 CARTO Dark Matter。通过 `VITE_MAP_STYLE_URL` 可以换成其他兼容
-MapLibre 的托管 OSM 样式，不需要改动页面结构；示例见 `.env.example`。
+MapLibre 的托管 OSM 样式；主样式无法读取时会自动切换到
+`VITE_MAP_STYLE_FALLBACK_URL`。示例见 `.env.example`。
 
 ## 扩展路线
 
@@ -118,6 +123,7 @@ Wikimedia 下载缓存保存在 `work/artwork-sources/`，不会提交到 Git；
 ```text
 src/
   data/artworks.js      作品信息与来源
+  data/legend-taxonomy.js  共享的故事分类与地域快捷入口
   data/legends.js       传说、地点、分类与故事文本
   data/world-collection.json  生成后的克利夫兰 CC0 馆藏
   main.js               页面渲染、搜索、时间轴与图像查看器
@@ -128,9 +134,11 @@ src/
   legends.css           异闻地图、索引与详情面板样式
 scripts/
   build-catalog.mjs     首页数据、分块 JSON 与搜索索引生成
+  build-legends.mjs     轻量故事目录、正文分块与搜索索引生成
   fetch-artworks.mjs    图像下载与 WebP 生成
   fetch-cleveland.mjs   克利夫兰 CC0 世界艺术元数据更新
 public/data/            生成后的作品分块与搜索索引
+public/data/legends/    生成后的故事目录、正文分块与搜索索引
 public/artworks/        本地缩略图、预览图与高清图
 ```
 

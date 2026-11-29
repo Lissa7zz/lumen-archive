@@ -9,21 +9,23 @@ import {
   Minus,
   Plus,
   RotateCcw,
+  Search,
   X,
   createIcons
 } from "lucide";
 import {
   getLegendCategory,
   legendAreas,
-  legendCategories,
-  legends
-} from "./data/legends.js";
+  legendCategories
+} from "./data/legend-taxonomy.js";
 
 const app = document.querySelector("#legends-app");
-const countryCount = new Set(legends.map((legend) => legend.country)).size;
 const mapStyleUrl =
   import.meta.env.VITE_MAP_STYLE_URL?.trim() ||
   "https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json";
+const fallbackMapStyleUrl =
+  import.meta.env.VITE_MAP_STYLE_FALLBACK_URL?.trim() ||
+  "https://tiles.openfreemap.org/styles/positron";
 
 app.innerHTML = `
   <div class="atlas-shell">
@@ -66,9 +68,9 @@ app.innerHTML = `
               在世界地图上寻找神话、怪谈与都市传说的发生地。
             </p>
             <dl>
-              <div><dt>国家 / 地区</dt><dd>${String(countryCount).padStart(2, "0")}</dd></div>
-              <div><dt>故事</dt><dd>${String(legends.length).padStart(2, "0")} 则</dd></div>
-              <div><dt>类型</dt><dd>${String(legendCategories.length).padStart(2, "0")} 类</dd></div>
+              <div><dt>国家 / 地区</dt><dd data-stat-countries>--</dd></div>
+              <div><dt>故事</dt><dd><span data-stat-total>--</span> 则</dd></div>
+              <div><dt>类型</dt><dd><span data-stat-categories>--</span> 类</dd></div>
             </dl>
           </div>
         </div>
@@ -131,7 +133,7 @@ app.innerHTML = `
 
           <div class="atlas-loader" data-map-loader role="status">
             <span aria-hidden="true"></span>
-            <p data-map-loader-text>正在载入 OSM 矢量底图</p>
+            <p data-map-loader-text>正在载入故事目录</p>
             <button type="button" data-map-retry hidden>重新载入</button>
           </div>
         </div>
@@ -150,31 +152,51 @@ app.innerHTML = `
         <div class="legend-index__heading">
           <div>
             <p class="eyebrow">Index / 故事索引</p>
-            <h2 id="legend-index-title">二十则世界异闻</h2>
+            <h2 id="legend-index-title">世界异闻索引</h2>
           </div>
           <p>
-            神话解释世界，怪谈保存恐惧，都市传说则把陌生感带进熟悉的街道。
-            当前以东亚、北美和非洲的二十则故事测试跨地域浏览。
+            搜索标题、地点、国家和故事正文，也可以组合故事类型、地域与国家筛选。
+            完整正文按数据块载入，不再随地图一起下载。
           </p>
         </div>
 
-        <div class="legend-filters" role="group" aria-label="按故事类型筛选">
-          <button class="is-active" type="button" data-legend-filter="all" aria-pressed="true">
-            全部 <span>${legends.length}</span>
+        <div class="legend-discovery">
+          <label class="legend-search">
+            <span class="sr-only">搜索传说故事</span>
+            <i data-lucide="search" aria-hidden="true"></i>
+            <input
+              type="search"
+              placeholder="搜索故事、地点或关键词"
+              autocomplete="off"
+              data-legend-search
+            />
+            <kbd>/</kbd>
+          </label>
+          <label class="legend-select">
+            <span>地域</span>
+            <select data-legend-area-filter aria-label="按地域筛选">
+              <option value="all">全部地域</option>
+            </select>
+          </label>
+          <label class="legend-select">
+            <span>国家</span>
+            <select data-legend-country-filter aria-label="按国家筛选">
+              <option value="all">全部国家 / 地区</option>
+            </select>
+          </label>
+          <button class="legend-clear-filters" type="button" data-clear-legend-filters hidden>
+            清除筛选
           </button>
-          ${legendCategories
-            .map(
-              (category) => `
-                <button type="button" data-legend-filter="${category.id}" aria-pressed="false">
-                  ${category.label}
-                  <span>${legends.filter((legend) => legend.category === category.id).length}</span>
-                </button>
-              `
-            )
-            .join("")}
+          <p class="legend-results" data-legend-results aria-live="polite">正在载入故事目录</p>
         </div>
 
-        <div class="legend-list" data-legend-list></div>
+        <div class="legend-filters" data-legend-filter-list role="group" aria-label="按故事类型筛选"></div>
+        <div class="legend-list" data-legend-list>
+          <div class="legend-loading">
+            <span></span>
+            <p>正在整理故事索引</p>
+          </div>
+        </div>
       </section>
 
       <section class="atlas-note" aria-labelledby="atlas-note-title">
@@ -186,9 +208,8 @@ app.innerHTML = `
             同一个母题常常跨越国界、语言与时代，在同一片水域或山谷里留下不同版本。
           </p>
           <p>
-            这一版使用 MapLibre GL JS 与托管的 OpenStreetMap 派生矢量底图，
-            保留故事索引和详情阅读。后续可继续增加欧洲、南亚、拉美与大洋洲，
-            或迁移到自建 PMTiles 底图。
+            这一版使用 MapLibre GL JS、GeoJSON 聚合图层和托管的 OpenStreetMap
+            派生矢量底图。搜索索引与故事正文分开加载，故事增加时不需要把所有长文本塞进地图代码。
           </p>
         </div>
       </section>
@@ -241,6 +262,7 @@ const iconSet = {
   Minus,
   Plus,
   RotateCcw,
+  Search,
   X
 };
 
@@ -258,25 +280,46 @@ const mapContainer = document.querySelector("[data-legend-map]");
 const mapLoader = document.querySelector("[data-map-loader]");
 const mapLoaderText = document.querySelector("[data-map-loader-text]");
 const mapRetry = document.querySelector("[data-map-retry]");
+const mapProvider = document.querySelector("[data-map-provider]");
 const longitudeReadout = document.querySelector("[data-atlas-longitude]");
 const latitudeReadout = document.querySelector("[data-atlas-latitude]");
 const zoomReadout = document.querySelector("[data-atlas-zoom-readout]");
 const legendList = document.querySelector("[data-legend-list]");
+const filterList = document.querySelector("[data-legend-filter-list]");
+const searchInput = document.querySelector("[data-legend-search]");
+const areaFilter = document.querySelector("[data-legend-area-filter]");
+const countryFilter = document.querySelector("[data-legend-country-filter]");
+const clearFilters = document.querySelector("[data-clear-legend-filters]");
+const resultSummary = document.querySelector("[data-legend-results]");
 const panel = document.querySelector("[data-legend-panel]");
 const panelContent = document.querySelector("[data-legend-panel-content]");
 const panelIndex = document.querySelector("[data-legend-panel-index]");
 
 const state = {
+  manifest: null,
+  catalog: [],
+  catalogById: new Map(),
+  filteredCatalog: [],
   filter: "all",
+  area: "all",
+  country: "all",
+  query: "",
   selectedId: null,
   lastFocusedElement: null,
+  searchIndex: null,
+  searchIndexPromise: null,
+  filterToken: 0,
+  searchTimer: 0,
+  detailCache: new Map(),
+  chunkPromises: new Map(),
   mapLoaded: false,
-  loadTimer: 0
+  mapLoadTimer: 0,
+  mapErrors: 0
 };
 
 let map = null;
 let maplibregl = null;
-const markerObjects = new Map();
+let hoverPopup = null;
 
 function escapeHtml(value) {
   return String(value)
@@ -286,13 +329,47 @@ function escapeHtml(value) {
     .replaceAll('"', "&quot;");
 }
 
+function normalizeSearchText(value) {
+  return String(value)
+    .normalize("NFKC")
+    .toLocaleLowerCase("zh-CN")
+    .replace(/[\s·,，。.!！?？:：;；'"“”‘’()（）[\]【】/\\-]+/g, " ")
+    .trim();
+}
+
+async function fetchJson(url, attempt = 0) {
+  try {
+    const response = await fetch(url, {
+      signal: AbortSignal.timeout?.(12000)
+    });
+    if (!response.ok) throw new Error(`${url} returned ${response.status}`);
+    return response.json();
+  } catch (error) {
+    if (attempt >= 2) throw error;
+    await new Promise((resolve) => setTimeout(resolve, 300 * (attempt + 1)));
+    return fetchJson(url, attempt + 1);
+  }
+}
+
+async function fetchMapStyle(url) {
+  const response = await fetch(url, {
+    signal: AbortSignal.timeout?.(6000)
+  });
+  if (!response.ok) throw new Error(`Map style returned ${response.status}`);
+  return response.json();
+}
+
 function formatCoordinate(value, positive, negative) {
   return `${Math.abs(value).toFixed(1)}° ${value >= 0 ? positive : negative}`;
 }
 
+function getArea(areaId) {
+  return legendAreas.find((area) => area.id === areaId);
+}
+
 function updateCoordinateReadout() {
   if (!map) return;
-  const selected = legends.find((legend) => legend.id === state.selectedId);
+  const selected = state.catalogById.get(state.selectedId);
   const center = map.getCenter();
   const longitude = selected?.longitude ?? center.lng;
   const latitude = selected?.latitude ?? center.lat;
@@ -306,13 +383,210 @@ function updateZoomReadout() {
   shell.classList.toggle("is-zoomed", map.getZoom() >= 3.2);
 }
 
-function renderLegendList() {
-  const visibleLegends =
-    state.filter === "all"
-      ? legends
-      : legends.filter((legend) => legend.category === state.filter);
+function writeUrlState() {
+  const url = new URL(window.location.href);
+  if (state.query) url.searchParams.set("q", state.query);
+  else url.searchParams.delete("q");
+  if (state.filter !== "all") url.searchParams.set("type", state.filter);
+  else url.searchParams.delete("type");
+  if (state.area !== "all") url.searchParams.set("area", state.area);
+  else url.searchParams.delete("area");
+  if (state.country !== "all") url.searchParams.set("country", state.country);
+  else url.searchParams.delete("country");
+  window.history.replaceState(null, "", url);
+}
 
-  legendList.innerHTML = visibleLegends
+function readUrlState() {
+  const params = new URLSearchParams(window.location.search);
+  const category = params.get("type");
+  const area = params.get("area");
+  const country = params.get("country");
+  state.query = params.get("q")?.slice(0, 120) ?? "";
+  state.filter = legendCategories.some((entry) => entry.id === category)
+    ? category
+    : "all";
+  state.area = legendAreas.some((entry) => entry.id === area) ? area : "all";
+  state.country = state.manifest.countries.some((entry) => entry.id === country)
+    ? country
+    : "all";
+  searchInput.value = state.query;
+}
+
+function renderCategoryFilters() {
+  filterList.innerHTML = `
+    <button class="${state.filter === "all" ? "is-active" : ""}" type="button" data-legend-filter="all" aria-pressed="${state.filter === "all"}">
+      全部 <span>${state.manifest.total}</span>
+    </button>
+    ${state.manifest.categories
+      .map(
+        (category) => `
+          <button class="${state.filter === category.id ? "is-active" : ""}" type="button" data-legend-filter="${category.id}" aria-pressed="${state.filter === category.id}">
+            ${category.label}
+            <span>${category.count}</span>
+          </button>
+        `
+      )
+      .join("")}
+  `;
+}
+
+function populateAreaFilter() {
+  areaFilter.innerHTML = `
+    <option value="all">全部地域</option>
+    ${state.manifest.areas
+      .map(
+        (area) => `
+          <option value="${area.id}"${state.area === area.id ? " selected" : ""}>
+            ${area.label} · ${area.count}
+          </option>
+        `
+      )
+      .join("")}
+  `;
+}
+
+function populateCountryFilter() {
+  const availableCountries = state.manifest.countries.filter(
+    (country) => state.area === "all" || country.areaIds.includes(state.area)
+  );
+  if (
+    state.country !== "all" &&
+    !availableCountries.some((country) => country.id === state.country)
+  ) {
+    state.country = "all";
+  }
+  countryFilter.innerHTML = `
+    <option value="all">全部国家 / 地区</option>
+    ${availableCountries
+      .map(
+        (country) => `
+          <option value="${escapeHtml(country.id)}"${state.country === country.id ? " selected" : ""}>
+            ${escapeHtml(country.label)} · ${country.count}
+          </option>
+        `
+      )
+      .join("")}
+  `;
+}
+
+function populateMetadata() {
+  document.querySelector("[data-stat-countries]").textContent =
+    String(state.manifest.countryCount).padStart(2, "0");
+  document.querySelector("[data-stat-total]").textContent = state.manifest.total;
+  document.querySelector("[data-stat-categories]").textContent =
+    String(state.manifest.categories.length).padStart(2, "0");
+  renderCategoryFilters();
+  populateAreaFilter();
+  populateCountryFilter();
+}
+
+function loadSearchIndex() {
+  state.searchIndexPromise ??= fetchJson("data/legends/search-index.json")
+    .then((index) => {
+      state.searchIndex = index.map((entry) => ({
+        ...entry,
+        titleKey: normalizeSearchText(entry.title),
+        titleAltKey: normalizeSearchText(entry.titleAlt),
+        countryKey: normalizeSearchText(entry.country),
+        locationKey: normalizeSearchText(entry.location),
+        regionKey: normalizeSearchText(entry.region),
+        leadKey: normalizeSearchText(entry.lead),
+        textKey: normalizeSearchText(entry.text)
+      }));
+      return state.searchIndex;
+    })
+    .catch(() => {
+      state.searchIndex = [];
+      return state.searchIndex;
+    });
+  return state.searchIndexPromise;
+}
+
+function searchScore(entry, tokens) {
+  let score = 0;
+  for (const token of tokens) {
+    if (!entry.textKey.includes(token)) return 0;
+    if (entry.titleKey === token) score += 40;
+    else if (entry.titleKey.startsWith(token)) score += 24;
+    else if (entry.titleKey.includes(token)) score += 16;
+    if (entry.titleAltKey.includes(token)) score += 9;
+    if (entry.countryKey.includes(token)) score += 8;
+    if (entry.locationKey.includes(token)) score += 7;
+    if (entry.regionKey.includes(token)) score += 5;
+    if (entry.leadKey.includes(token)) score += 4;
+    score += 1;
+  }
+  return score;
+}
+
+async function getFilteredCatalog() {
+  const base = state.catalog.filter((legend) => {
+    return (
+      (state.filter === "all" || legend.category === state.filter) &&
+      (state.area === "all" || legend.area === state.area) &&
+      (state.country === "all" || legend.country === state.country)
+    );
+  });
+  const normalizedQuery = normalizeSearchText(state.query);
+  if (!normalizedQuery) return base;
+
+  const index = await loadSearchIndex();
+  const tokens = normalizedQuery.split(/\s+/).filter(Boolean);
+  const scores = new Map(
+    index
+      .map((entry) => [entry.id, searchScore(entry, tokens)])
+      .filter(([, score]) => score > 0)
+  );
+  const baseIds = new Set(base.map((legend) => legend.id));
+  return base
+    .filter((legend) => scores.has(legend.id) && baseIds.has(legend.id))
+    .sort(
+      (first, second) =>
+        scores.get(second.id) - scores.get(first.id) ||
+        first.number.localeCompare(second.number, "zh-CN")
+    );
+}
+
+async function applyFilters() {
+  const token = ++state.filterToken;
+  resultSummary.textContent = "正在筛选故事";
+  const filtered = await getFilteredCatalog();
+  if (token !== state.filterToken) return;
+
+  state.filteredCatalog = filtered;
+  renderLegendList();
+  updateMapData();
+  updateFilterControls();
+  writeUrlState();
+}
+
+function renderLegendList() {
+  document.querySelectorAll("[data-legend-filter]").forEach((button) => {
+    const active = button.dataset.legendFilter === state.filter;
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+  areaFilter.value = state.area;
+  countryFilter.value = state.country;
+
+  resultSummary.textContent = state.query
+    ? `找到 ${state.filteredCatalog.length} 则与“${state.query}”相关的故事`
+    : `显示 ${state.filteredCatalog.length} / ${state.manifest.total} 则故事`;
+
+  if (state.filteredCatalog.length === 0) {
+    legendList.innerHTML = `
+      <div class="legend-empty">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <h3>没有找到匹配的故事</h3>
+        <p>可以尝试更短的关键词，或清除部分组合筛选。</p>
+        <button type="button" data-empty-clear>清除所有筛选</button>
+      </div>
+    `;
+    refreshIcons();
+    return;
+  }
+
+  legendList.innerHTML = state.filteredCatalog
     .map((legend) => {
       const category = getLegendCategory(legend.category);
       const selected = legend.id === state.selectedId;
@@ -338,32 +612,49 @@ function renderLegendList() {
       `;
     })
     .join("");
-
-  updateFilteredMarkers();
   refreshIcons();
 }
 
-function updateFilteredMarkers() {
-  markerObjects.forEach(({ element, legend }) => {
-    const dimmed = state.filter !== "all" && legend.category !== state.filter;
-    element.classList.toggle("is-dimmed", dimmed);
-  });
+function updateFilterControls() {
+  const hasFilters =
+    Boolean(state.query) ||
+    state.filter !== "all" ||
+    state.area !== "all" ||
+    state.country !== "all";
+  clearFilters.hidden = !hasFilters;
 }
 
-function setFilter(filter) {
-  state.filter = filter;
-  document.querySelectorAll("[data-legend-filter]").forEach((button) => {
-    const active = button.dataset.legendFilter === filter;
-    button.classList.toggle("is-active", active);
-    button.setAttribute("aria-pressed", String(active));
-  });
-  renderLegendList();
+function clearAllFilters() {
+  state.query = "";
+  state.filter = "all";
+  state.area = "all";
+  state.country = "all";
+  searchInput.value = "";
+  populateCountryFilter();
+  applyFilters();
+}
+
+function renderPanelLoading(legend) {
+  const category = getLegendCategory(legend.category);
+  panelIndex.textContent = `${legend.number} / ${String(state.manifest.total).padStart(2, "0")}`;
+  panelContent.innerHTML = `
+    <p class="legend-panel__type" style="--legend-color:${category.color}">
+      <i></i>${category.label} · ${escapeHtml(legend.country)}
+    </p>
+    <h2 id="legend-panel-title">${escapeHtml(legend.title)}</h2>
+    <p class="legend-panel__alt">${escapeHtml(legend.titleAlt)}</p>
+    <div class="legend-panel__loading">
+      <span></span>
+      <p>正在载入故事正文</p>
+    </div>
+  `;
+  panelContent.scrollTop = 0;
 }
 
 function renderPanel(legend) {
   const category = getLegendCategory(legend.category);
-  const index = legends.findIndex((entry) => entry.id === legend.id);
-  panelIndex.textContent = `${legend.number} / ${String(legends.length).padStart(2, "0")}`;
+  const index = state.catalog.findIndex((entry) => entry.id === legend.id);
+  panelIndex.textContent = `${legend.number} / ${String(state.manifest.total).padStart(2, "0")}`;
   panelContent.innerHTML = `
     <p class="legend-panel__type" style="--legend-color:${category.color}">
       <i></i>${category.label} · ${escapeHtml(legend.country)}
@@ -384,32 +675,50 @@ function renderPanel(legend) {
       <span>流传注记</span>
       <p>${escapeHtml(legend.note)}</p>
     </aside>
-    <p class="legend-panel__counter">${String(index + 1).padStart(2, "0")} / ${String(legends.length).padStart(2, "0")}</p>
+    <p class="legend-panel__counter">${String(index + 1).padStart(2, "0")} / ${String(state.catalog.length).padStart(2, "0")}</p>
   `;
   panelContent.scrollTop = 0;
 }
 
-function updateSelectedElements() {
-  markerObjects.forEach(({ element, legend }) => {
-    const active = legend.id === state.selectedId;
-    element.classList.toggle("is-selected", active);
-    element.setAttribute("aria-pressed", String(active));
-  });
+function renderPanelError(legend) {
+  const category = getLegendCategory(legend.category);
+  panelIndex.textContent = `${legend.number} / ${String(state.manifest.total).padStart(2, "0")}`;
+  panelContent.innerHTML = `
+    <p class="legend-panel__type" style="--legend-color:${category.color}">
+      <i></i>${category.label} · ${escapeHtml(legend.country)}
+    </p>
+    <h2 id="legend-panel-title">${escapeHtml(legend.title)}</h2>
+    <p class="legend-panel__alt">${escapeHtml(legend.titleAlt)}</p>
+    <aside class="legend-panel__note">
+      <span>正文暂未载入</span>
+      <p>故事数据块读取失败，请检查网络后重新打开这条故事。</p>
+    </aside>
+  `;
+}
 
+function updateSelectedElements() {
   document.querySelectorAll("[data-legend-open]").forEach((row) => {
     const active = row.dataset.legendOpen === state.selectedId;
     row.classList.toggle("is-selected", active);
     row.setAttribute("aria-pressed", String(active));
   });
+
+  if (map?.getLayer("legend-story-selected")) {
+    map.setFilter("legend-story-selected", [
+      "==",
+      ["get", "id"],
+      state.selectedId ?? ""
+    ]);
+  }
 }
 
 function openPanel(legend, focusPanel = false) {
   if (!state.selectedId) state.lastFocusedElement = document.activeElement;
   state.selectedId = legend.id;
-  renderPanel(legend);
   panel.classList.add("is-open");
   panel.setAttribute("aria-hidden", "false");
   shell.classList.add("has-selection");
+  renderPanelLoading(legend);
   updateSelectedElements();
   updateCoordinateReadout();
 
@@ -431,27 +740,40 @@ function closePanel(restoreFocus = true) {
   updateCoordinateReadout();
 
   if (window.location.hash.length > 1) {
-    history.replaceState(null, "", window.location.pathname + window.location.search);
+    const url = new URL(window.location.href);
+    url.hash = "";
+    window.history.replaceState(null, "", url);
   }
 
   if (restoreFocus && previousId) {
-    const target =
-      document.querySelector(`[data-legend-marker="${previousId}"]`) ||
-      document.querySelector(`[data-legend-open="${previousId}"]`);
-    target?.focus({ preventScroll: true });
+    document
+      .querySelector(`[data-legend-open="${previousId}"]`)
+      ?.focus({ preventScroll: true });
   }
 }
 
-function selectLegend(id, options = {}) {
-  const legend = legends.find((entry) => entry.id === id);
-  if (!legend) return;
+async function loadLegendDetail(legend) {
+  if (state.detailCache.has(legend.id)) return state.detailCache.get(legend.id);
+  if (!state.chunkPromises.has(legend.chunk)) {
+    state.chunkPromises.set(
+      legend.chunk,
+      fetchJson(legend.chunk).then((chunk) => {
+        chunk.forEach((entry) => state.detailCache.set(entry.id, entry));
+        return chunk;
+      })
+    );
+  }
+  await state.chunkPromises.get(legend.chunk);
+  return state.detailCache.get(legend.id);
+}
 
+async function selectLegend(id, options = {}) {
+  const legend = state.catalogById.get(id);
+  if (!legend) return;
   openPanel(legend, options.focusPanel ?? false);
-  history.replaceState(
-    null,
-    "",
-    `${window.location.pathname}${window.location.search}#${legend.id}`
-  );
+  const url = new URL(window.location.href);
+  url.hash = legend.id;
+  window.history.replaceState(null, "", url);
 
   if (map && options.focusMap !== false) {
     map.flyTo({
@@ -465,85 +787,279 @@ function selectLegend(id, options = {}) {
   if (window.matchMedia("(max-width: 760px)").matches) {
     shell.scrollIntoView({ behavior: "smooth", block: "center" });
   }
+
+  try {
+    const detail = await loadLegendDetail(legend);
+    if (state.selectedId === id && detail) renderPanel(detail);
+  } catch {
+    if (state.selectedId === id) renderPanelError(legend);
+  }
 }
 
 function movePanel(direction) {
   if (!state.selectedId) return;
-  const index = legends.findIndex((legend) => legend.id === state.selectedId);
-  const next = legends[(index + direction + legends.length) % legends.length];
+  const collection = state.filteredCatalog.some(
+    (legend) => legend.id === state.selectedId
+  )
+    ? state.filteredCatalog
+    : state.catalog;
+  const index = collection.findIndex((legend) => legend.id === state.selectedId);
+  const next = collection[(index + direction + collection.length) % collection.length];
   selectLegend(next.id);
 }
 
-function createStoryMarker(legend) {
-  const category = getLegendCategory(legend.category);
-  const element = document.createElement("button");
-  element.type = "button";
-  element.className = "legend-pin";
-  element.dataset.legendMarker = legend.id;
-  element.dataset.category = legend.category;
-  element.style.setProperty("--pin-color", category.color);
-  element.setAttribute(
-    "aria-label",
-    `${legend.title}，${legend.country}，${legend.location}`
-  );
-  element.setAttribute("aria-pressed", "false");
-  element.innerHTML = `
-    <span class="legend-pin__pulse" aria-hidden="true"></span>
-    <span class="legend-pin__dot" aria-hidden="true"></span>
-    <span class="legend-pin__label">
-      <small>${legend.number} · ${category.label}</small>
-      <strong>${escapeHtml(legend.title)}</strong>
-    </span>
-  `;
-
-  element.addEventListener("click", (event) => {
-    event.stopPropagation();
-    selectLegend(legend.id);
-  });
-
-  const marker = new maplibregl.Marker({
-    element,
-    anchor: "center"
-  })
-    .setLngLat([legend.longitude, legend.latitude])
-    .addTo(map);
-
-  markerObjects.set(legend.id, { marker, element, legend });
+function buildGeoJson(records = state.filteredCatalog) {
+  return {
+    type: "FeatureCollection",
+    features: records.map((legend) => ({
+      type: "Feature",
+      geometry: {
+        type: "Point",
+        coordinates: [legend.longitude, legend.latitude]
+      },
+      properties: {
+        id: legend.id,
+        number: legend.number,
+        title: legend.title,
+        category: legend.category,
+        categoryLabel: getLegendCategory(legend.category).label,
+        country: legend.country,
+        location: legend.location
+      }
+    }))
+  };
 }
 
-function renderMapMarkers() {
-  markerObjects.forEach(({ marker }) => marker.remove());
-  markerObjects.clear();
-  legends.forEach(createStoryMarker);
+function updateMapData() {
+  if (!map?.getSource("legend-stories")) return;
+  map.getSource("legend-stories").setData(buildGeoJson());
   updateSelectedElements();
-  updateFilteredMarkers();
 }
 
 function markMapReady() {
   if (state.mapLoaded) return;
   state.mapLoaded = true;
-  window.clearTimeout(state.loadTimer);
+  window.clearTimeout(state.mapLoadTimer);
   shell.classList.add("is-map-ready");
   mapLoader.classList.add("is-hidden");
 }
 
-function showMapError(message = "底图暂时无法载入") {
+function showMapError(message = "底图暂时无法载入，故事索引仍可正常浏览") {
   if (state.mapLoaded) return;
-  window.clearTimeout(state.loadTimer);
+  window.clearTimeout(state.mapLoadTimer);
   shell.classList.add("has-map-error");
   mapLoader.classList.remove("is-hidden");
   mapLoaderText.textContent = message;
   mapRetry.hidden = false;
 }
 
+function describeProvider(url) {
+  try {
+    const host = new URL(url).hostname;
+    if (host.includes("cartocdn.com")) return "CARTO Dark Matter";
+    if (host.includes("openfreemap.org")) return "OpenFreeMap Positron";
+    return host;
+  } catch {
+    return "OSM Vector";
+  }
+}
+
+async function resolveMapStyle() {
+  try {
+    return {
+      style: await fetchMapStyle(mapStyleUrl),
+      url: mapStyleUrl,
+      fallback: false
+    };
+  } catch {
+    const style = await fetchMapStyle(fallbackMapStyleUrl);
+    return {
+      style,
+      url: fallbackMapStyleUrl,
+      fallback: true
+    };
+  }
+}
+
+function addMapLayers() {
+  map.addSource("legend-stories", {
+    type: "geojson",
+    data: buildGeoJson(),
+    cluster: true,
+    clusterMaxZoom: 7,
+    clusterRadius: 46
+  });
+
+  map.addLayer({
+    id: "legend-clusters",
+    type: "circle",
+    source: "legend-stories",
+    filter: ["has", "point_count"],
+    paint: {
+      "circle-color": "#d6b86e",
+      "circle-opacity": 0.92,
+      "circle-radius": [
+        "step",
+        ["get", "point_count"],
+        18,
+        10,
+        23,
+        50,
+        29
+      ],
+      "circle-stroke-color": "#0b0e0d",
+      "circle-stroke-width": 2
+    }
+  });
+
+  map.addLayer({
+    id: "legend-cluster-count",
+    type: "symbol",
+    source: "legend-stories",
+    filter: ["has", "point_count"],
+    layout: {
+      "text-field": ["get", "point_count_abbreviated"],
+      "text-font": ["Noto Sans Regular"],
+      "text-size": 11
+    },
+    paint: {
+      "text-color": "#11120f"
+    }
+  });
+
+  map.addLayer({
+    id: "legend-story-halo",
+    type: "circle",
+    source: "legend-stories",
+    filter: ["!", ["has", "point_count"]],
+    paint: {
+      "circle-color": [
+        "match",
+        ["get", "category"],
+        "myth",
+        "#84a9a0",
+        "folk",
+        "#e35434",
+        "urban",
+        "#d6b86e",
+        "#f5f2e9"
+      ],
+      "circle-opacity": 0.18,
+      "circle-radius": 14
+    }
+  });
+
+  map.addLayer({
+    id: "legend-story-points",
+    type: "circle",
+    source: "legend-stories",
+    filter: ["!", ["has", "point_count"]],
+    paint: {
+      "circle-color": [
+        "match",
+        ["get", "category"],
+        "myth",
+        "#84a9a0",
+        "folk",
+        "#e35434",
+        "urban",
+        "#d6b86e",
+        "#f5f2e9"
+      ],
+      "circle-radius": 6,
+      "circle-stroke-color": "#0b0e0d",
+      "circle-stroke-width": 2
+    }
+  });
+
+  map.addLayer({
+    id: "legend-story-selected",
+    type: "circle",
+    source: "legend-stories",
+    filter: ["==", ["get", "id"], state.selectedId ?? ""],
+    paint: {
+      "circle-color": "#f5f2e9",
+      "circle-radius": 9,
+      "circle-stroke-color": "#e35434",
+      "circle-stroke-width": 2
+    }
+  });
+
+  hoverPopup = new maplibregl.Popup({
+    closeButton: false,
+    closeOnClick: false,
+    offset: 12,
+    className: "legend-map-popup"
+  });
+
+  map.on("click", "legend-clusters", async (event) => {
+    const feature = event.features[0];
+    const expansionZoom = await map
+      .getSource("legend-stories")
+      .getClusterExpansionZoom(feature.properties.cluster_id);
+    map.easeTo({
+      center: feature.geometry.coordinates,
+      zoom: expansionZoom,
+      duration: 600
+    });
+  });
+
+  map.on("click", "legend-story-points", (event) => {
+    const id = event.features[0].properties.id;
+    selectLegend(id);
+  });
+
+  map.on("click", "legend-story-selected", (event) => {
+    const id = event.features[0].properties.id;
+    selectLegend(id);
+  });
+
+  map.on("mouseenter", "legend-story-points", (event) => {
+    map.getCanvas().style.cursor = "pointer";
+    const feature = event.features[0];
+    hoverPopup
+      .setLngLat(feature.geometry.coordinates)
+      .setHTML(`
+        <small>${escapeHtml(feature.properties.number)} · ${escapeHtml(feature.properties.categoryLabel)}</small>
+        <strong>${escapeHtml(feature.properties.title)}</strong>
+        <span>${escapeHtml(feature.properties.country)} · ${escapeHtml(feature.properties.location)}</span>
+      `)
+      .addTo(map);
+  });
+
+  map.on("mouseleave", "legend-story-points", () => {
+    map.getCanvas().style.cursor = "";
+    hoverPopup.remove();
+  });
+
+  map.on("mouseenter", "legend-clusters", (event) => {
+    map.getCanvas().style.cursor = "pointer";
+    const feature = event.features[0];
+    hoverPopup
+      .setLngLat(feature.geometry.coordinates)
+      .setHTML(`<strong>${feature.properties.point_count} 则故事</strong>`)
+      .addTo(map);
+  });
+
+  map.on("mouseleave", "legend-clusters", () => {
+    map.getCanvas().style.cursor = "";
+    hoverPopup.remove();
+  });
+}
+
 async function startMap() {
   try {
+    mapLoaderText.textContent = "正在载入 OSM 矢量底图";
+    const resolvedStyle = await resolveMapStyle();
+    mapProvider.textContent = describeProvider(resolvedStyle.url);
+    if (resolvedStyle.fallback) shell.classList.add("is-fallback-map");
+
     const module = await import("maplibre-gl");
     maplibregl = module.default || module;
     maplibregl.setWorkerUrl(maplibreWorkerUrl);
     map = new maplibregl.Map({
       container: mapContainer,
-      style: mapStyleUrl,
+      style: resolvedStyle.style,
       center: [20, 18],
       zoom: 1.32,
       minZoom: 1,
@@ -561,7 +1077,7 @@ async function startMap() {
     );
 
     map.on("load", () => {
-      renderMapMarkers();
+      addMapLayers();
       markMapReady();
       updateCoordinateReadout();
       updateZoomReadout();
@@ -573,14 +1089,21 @@ async function startMap() {
     });
 
     map.on("zoomend", updateZoomReadout);
-    map.on("error", () => showMapError());
+    map.on("error", () => {
+      state.mapErrors += 1;
+      if (!state.mapLoaded) {
+        showMapError();
+      } else if (state.mapErrors === 6) {
+        mapProvider.textContent = "底图连接不稳定 · 索引可继续使用";
+      }
+    });
 
-    state.loadTimer = window.setTimeout(
+    state.mapLoadTimer = window.setTimeout(
       () => showMapError("底图响应超时，故事索引仍可正常浏览"),
       15000
     );
   } catch {
-    showMapError("当前浏览器无法初始化 MapLibre，故事索引仍可正常浏览");
+    showMapError("底图服务暂不可用，故事索引仍可正常浏览");
   }
 }
 
@@ -597,7 +1120,7 @@ function setArea(areaId) {
     return;
   }
 
-  const area = legendAreas.find((entry) => entry.id === areaId);
+  const area = getArea(areaId);
   if (!area) return;
   map.flyTo({
     center: area.center,
@@ -607,13 +1130,67 @@ function setArea(areaId) {
   });
 }
 
-renderLegendList();
-startMap();
+async function initialize() {
+  try {
+    const [manifest, catalog] = await Promise.all([
+      fetchJson("data/legends/manifest.json"),
+      fetchJson("data/legends/catalog.json")
+    ]);
+    state.manifest = manifest;
+    state.catalog = catalog;
+    state.catalogById = new Map(catalog.map((legend) => [legend.id, legend]));
+    populateMetadata();
+    readUrlState();
+    populateCountryFilter();
+    await applyFilters();
+    await startMap();
 
-document.querySelectorAll("[data-legend-filter]").forEach((button) => {
-  button.addEventListener("click", () => setFilter(button.dataset.legendFilter));
+    const hashId = decodeURIComponent(window.location.hash.slice(1));
+    if (state.catalogById.has(hashId)) {
+      selectLegend(hashId, { focusMap: false });
+    }
+  } catch (error) {
+    console.error("Legend atlas initialization failed", error);
+    legendList.innerHTML = `
+      <div class="legend-empty">
+        <h3>故事目录载入失败</h3>
+        <p>请检查网络连接后重新载入页面。</p>
+        <button type="button" data-reload-story-atlas>重新载入</button>
+      </div>
+    `;
+    mapLoaderText.textContent = "故事目录载入失败";
+    mapRetry.hidden = false;
+  }
+}
+
+filterList.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-legend-filter]");
+  if (!button) return;
+  state.filter = button.dataset.legendFilter;
+  applyFilters();
 });
 
+searchInput.addEventListener("input", () => {
+  window.clearTimeout(state.searchTimer);
+  state.searchTimer = window.setTimeout(() => {
+    state.query = searchInput.value.trim();
+    applyFilters();
+  }, 180);
+});
+
+areaFilter.addEventListener("change", () => {
+  state.area = areaFilter.value;
+  state.country = "all";
+  populateCountryFilter();
+  applyFilters();
+});
+
+countryFilter.addEventListener("change", () => {
+  state.country = countryFilter.value;
+  applyFilters();
+});
+
+clearFilters.addEventListener("click", clearAllFilters);
 document.querySelectorAll("[data-map-area]").forEach((button) => {
   button.addEventListener("click", () => setArea(button.dataset.mapArea));
 });
@@ -624,9 +1201,19 @@ document.querySelector("[data-atlas-reset]").addEventListener("click", () => set
 mapRetry.addEventListener("click", () => window.location.reload());
 
 legendList.addEventListener("click", (event) => {
+  if (event.target.closest("[data-empty-clear]")) {
+    clearAllFilters();
+    return;
+  }
   const row = event.target.closest("[data-legend-open]");
   if (!row) return;
   selectLegend(row.dataset.legendOpen);
+});
+
+document.addEventListener("click", (event) => {
+  if (event.target.closest("[data-reload-story-atlas]")) {
+    window.location.reload();
+  }
 });
 
 document.querySelector("[data-legend-panel-close]").addEventListener("click", () => closePanel());
@@ -637,12 +1224,17 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && state.selectedId) {
     event.preventDefault();
     closePanel();
+  } else if (
+    event.key === "/" &&
+    !event.metaKey &&
+    !event.ctrlKey &&
+    !event.altKey &&
+    !["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement?.tagName)
+  ) {
+    event.preventDefault();
+    searchInput.focus();
   }
 });
 
 window.addEventListener("resize", () => map?.resize());
-
-const hashId = decodeURIComponent(window.location.hash.slice(1));
-if (legends.some((legend) => legend.id === hashId)) {
-  requestAnimationFrame(() => selectLegend(hashId, { focusMap: false }));
-}
+initialize();

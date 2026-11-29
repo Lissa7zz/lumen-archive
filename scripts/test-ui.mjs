@@ -78,6 +78,18 @@ function createPage(url, rootId) {
         headers: { "content-type": "application/json" }
       });
     }
+    if (
+      urlValue.includes("basemaps.cartocdn.com") ||
+      urlValue.includes("tiles.openfreemap.org")
+    ) {
+      return new Response(
+        JSON.stringify({ version: 8, sources: {}, layers: [] }),
+        {
+          status: 200,
+          headers: { "content-type": "application/json" }
+        }
+      );
+    }
     return nativeFetch(input, options);
   };
 
@@ -220,7 +232,7 @@ async function testLegends() {
     "legends-app"
   );
   await loadBundle(bundlePath("legends"));
-  await wait(50);
+  await wait(1500);
 
   assert(
     document.querySelectorAll("[data-legend-open]").length === 20,
@@ -232,21 +244,39 @@ async function testLegends() {
   );
 
   document.querySelector('[data-legend-filter="urban"]').click();
-  await wait(20);
+  await wait(50);
   assert(
     document.querySelectorAll("[data-legend-open]").length === 2,
     "Urban legend filter should contain two stories"
   );
 
+  const area = document.querySelector("[data-legend-area-filter]");
+  area.value = "north-america";
+  area.dispatchEvent(new window.Event("change", { bubbles: true }));
+  await wait(50);
+  assert(
+    document.querySelectorAll("[data-legend-open]").length === 1,
+    "Category and area filters should combine"
+  );
+
+  const search = document.querySelector("[data-legend-search]");
+  search.value = "天蛾";
+  search.dispatchEvent(new window.Event("input", { bubbles: true }));
+  await wait(500);
+  assert(
+    document.querySelectorAll("[data-legend-open]").length === 1,
+    "Legend search should match a title and combine with active filters"
+  );
+
   document.querySelector("[data-legend-open]").click();
-  await wait(20);
+  await wait(100);
   assert(
     document.querySelector("[data-legend-panel]").classList.contains("is-open"),
     "Selecting a story should open the detail panel"
   );
   assert(
-    document.querySelector("#legend-panel-title")?.textContent === "裂口女",
-    "Story detail should render the selected legend"
+    document.querySelector("#legend-panel-title")?.textContent === "天蛾人",
+    "Story detail should load the selected chunk on demand"
   );
 }
 
