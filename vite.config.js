@@ -15,7 +15,8 @@ export default defineConfig(() => {
         input: {
           main: path.resolve(root, "index.html"),
           archive: path.resolve(root, "archive.html"),
-          timeline: path.resolve(root, "timeline.html")
+          timeline: path.resolve(root, "timeline.html"),
+          legends: path.resolve(root, "legends.html")
         }
       },
       ...(skipEsbuild ? { minify: false, cssMinify: false } : {})

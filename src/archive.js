@@ -27,6 +27,7 @@ app.innerHTML = `
         <a href="./">本期策展</a>
         <a href="archive.html" aria-current="page">完整典藏</a>
         <a href="timeline.html">时间轴</a>
+        <a href="legends.html">异闻地图</a>
       </nav>
       <a
         class="icon-button archive-github"

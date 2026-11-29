@@ -214,11 +214,54 @@ async function testTimeline() {
   assert(window.location.hash === "#era-modern", "Era navigation should update hash");
 }
 
+async function testLegends() {
+  const { window, document } = createPage(
+    "http://127.0.0.1:4173/legends.html",
+    "legends-app"
+  );
+  await loadBundle(bundlePath("legends"));
+  await wait(50);
+
+  assert(
+    document.querySelectorAll("[data-legend-marker]").length === 10,
+    "Legend atlas should render ten map markers"
+  );
+  assert(
+    document.querySelectorAll("[data-legend-open]").length === 10,
+    "Legend atlas should render ten indexed stories"
+  );
+
+  document.querySelector('[data-legend-filter="urban"]').click();
+  await wait(20);
+  assert(
+    document.querySelectorAll("[data-legend-open]").length === 1,
+    "Urban legend filter should contain one story"
+  );
+
+  document.querySelector("[data-legend-open]").click();
+  await wait(20);
+  assert(
+    document.querySelector("[data-legend-panel]").classList.contains("is-open"),
+    "Selecting a story should open the detail panel"
+  );
+  assert(
+    document.querySelector("#legend-panel-title")?.textContent === "裂口女",
+    "Story detail should render the selected legend"
+  );
+  assert(
+    document.querySelector("[data-atlas-zoom-readout]")?.textContent !== "100%",
+    "Selecting a story should focus the map"
+  );
+}
+
 try {
   await testHome();
   await testArchive();
   await testTimeline();
-  console.log("UI smoke tests OK: homepage, archive, deep links, and timeline.");
+  await testLegends();
+  console.log(
+    "UI smoke tests OK: homepage, archive, deep links, timeline, and legend atlas."
+  );
 } finally {
   globalThis.fetch = nativeFetch;
 }

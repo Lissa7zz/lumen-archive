@@ -26,6 +26,7 @@ app.innerHTML = `
         <a href="./">本期策展</a>
         <a href="archive.html">完整典藏</a>
         <a href="timeline.html" aria-current="page">时间轴</a>
+        <a href="legends.html">异闻地图</a>
       </nav>
       <a
         class="icon-button chrono-github"

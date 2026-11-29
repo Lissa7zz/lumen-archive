@@ -4,7 +4,8 @@
 
 **快速入口：[打开光迹美术馆](https://lissa7zz.github.io/lumen-archive/) ·
 [浏览完整典藏](https://lissa7zz.github.io/lumen-archive/archive.html) ·
-[进入完整时间轴](https://lissa7zz.github.io/lumen-archive/timeline.html)**
+[进入完整时间轴](https://lissa7zz.github.io/lumen-archive/timeline.html) ·
+[打开世界异闻地图](https://lissa7zz.github.io/lumen-archive/legends.html)**
 
 # 光迹美术馆 / Lumen Archive
 
@@ -28,6 +29,7 @@
 - 支持键盘控制、全屏浏览与移动端作品信息抽屉
 - 提供 Wikimedia Commons 与博物馆的原始档案链接
 - 逐项记录作品许可、来源与署名
+- 可缩放的世界异闻地图，当前收录 10 则日本神话、民间怪谈与都市传说
 
 ## 查看器操作
 
@@ -53,6 +55,12 @@
 
 `/timeline.html` 用五个历史阶段展示全部作品，不使用分页或横向滑块。左侧年代
 轨道会随滚动更新当前年份与作品，缩略图按需懒加载。
+
+## 世界异闻地图
+
+`/legends.html` 用简化世界地图放置神话、地方怪谈和现代都市传说。世界视角先
+标出日本列岛，放大后显示 10 个故事地点；地图标记、故事索引、类型筛选与详情
+面板共用一份紧凑数据，后续增加其他地域时不需要重写地图交互。
 
 ## 扩展路线
 
@@ -107,11 +115,14 @@ Wikimedia 下载缓存保存在 `work/artwork-sources/`，不会提交到 Git；
 ```text
 src/
   data/artworks.js      作品信息与来源
+  data/legends.js       传说、地点、分类与故事文本
   data/world-collection.json  生成后的克利夫兰 CC0 馆藏
   main.js               页面渲染、搜索、时间轴与图像查看器
   styles.css            响应式站点与查看器样式
   timeline.js           完整时间轴数据加载与滚动追踪
   timeline.css          五阶段年代展墙样式
+  legends.js            可缩放世界地图与故事交互
+  legends.css           异闻地图、索引与详情面板样式
 scripts/
   build-catalog.mjs     首页数据、分块 JSON 与搜索索引生成
   fetch-artworks.mjs    图像下载与 WebP 生成

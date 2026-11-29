@@ -4,7 +4,8 @@
 
 **Quick access: [Open Lumen Archive](https://lissa7zz.github.io/lumen-archive/) ·
 [Browse the complete catalogue](https://lissa7zz.github.io/lumen-archive/archive.html) ·
-[Follow the complete timeline](https://lissa7zz.github.io/lumen-archive/timeline.html)**
+[Follow the complete timeline](https://lissa7zz.github.io/lumen-archive/timeline.html) ·
+[Explore the story atlas](https://lissa7zz.github.io/lumen-archive/legends.html)**
 
 # Lumen Archive
 
@@ -31,6 +32,7 @@ image-processing service.
 - Keyboard controls, fullscreen mode, and a mobile artwork-information drawer
 - Direct links to original Wikimedia Commons and museum records
 - Per-work licensing and attribution documentation
+- A zoomable world story atlas with 10 Japanese myths, folk tales, and urban legends
 
 ## Viewer controls
 
@@ -60,6 +62,14 @@ The dedicated timeline at `/timeline.html` displays every work in five
 chronological eras without pagination or a horizontal slider. A sticky
 year rail follows the current work, while thumbnails load lazily as the wall is
 scrolled.
+
+## Story atlas
+
+`/legends.html` places a small set of myths, local tales, and modern urban
+legends on a simplified world map. The initial world view highlights Japan;
+zooming into the archipelago reveals ten mapped story locations. Map markers,
+the story index, filters, and the detail panel share one compact data file, so
+more regions can be added without changing the map interaction.
 
 ## Scaling path
 
@@ -120,11 +130,14 @@ Deployable images are written to `public/artworks/`.
 ```text
 src/
   data/artworks.js      artwork records and source links
+  data/legends.js       legend records, places, categories, and story text
   data/world-collection.json  generated CC0 museum records
   main.js               page rendering, search, timeline, and image viewer
   styles.css            responsive site and viewer styles
   timeline.js           full chronology loading and scroll tracking
   timeline.css          five-era chronology wall
+  legends.js            zoomable world map and story interactions
+  legends.css           map, index, and story-panel styles
 scripts/
   build-catalog.mjs     homepage data, JSON chunks, and search index generation
   fetch-artworks.mjs    artwork download and WebP generation

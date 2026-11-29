@@ -35,6 +35,7 @@ app.innerHTML = `
         <a href="#collection">展墙</a>
         <a href="timeline.html">时间轴</a>
         <a href="archive.html">完整目录</a>
+        <a href="legends.html">异闻地图</a>
         <a href="#about">关于</a>
       </nav>
       <div class="header-tools">
@@ -193,6 +194,57 @@ app.innerHTML = `
             )
             .join("")}
         </div>
+      </section>
+
+      <section class="story-map-section" id="legends" aria-labelledby="story-map-title">
+        <div class="story-map-copy reveal">
+          <p class="eyebrow">Story Atlas / 历史故事</p>
+          <h2 id="story-map-title">传说，也有<br />自己的坐标</h2>
+          <p>
+            从高天原的神话到昭和街头的怪谈，把故事放回它们流传的地方。
+            当前先以十则日本传说作为地图样本。
+          </p>
+          <a class="story-map-entry" href="legends.html">
+            <span>打开世界异闻地图</span>
+            <strong>日本 · 10 则故事</strong>
+            <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+        <a class="story-map-visual reveal" href="legends.html" aria-label="进入世界异闻地图">
+          <svg viewBox="0 0 900 520" aria-hidden="true">
+            <g class="story-map-visual__grid">
+              <path d="M0 104H900M0 208H900M0 312H900M0 416H900"></path>
+              <path d="M150 0V520M300 0V520M450 0V520M600 0V520M750 0V520"></path>
+            </g>
+            <g class="story-map-visual__land">
+              <path d="M34 118 79 72 154 55 210 79 247 110 223 142 174 154 156 196 121 188 99 160 67 151Z"></path>
+              <path d="M132 221 176 203 203 226 191 270 202 321 172 354 146 322 131 272Z"></path>
+              <path d="M265 93 357 62 463 66 546 88 634 78 710 102 782 133 849 132 884 158 847 177 783 183 720 211 659 197 614 219 566 203 510 184 472 207 426 190 385 170 339 173 296 145 263 125Z"></path>
+              <path d="M351 226 408 205 460 232 485 292 464 347 431 397 397 374 374 321 340 274Z"></path>
+              <path d="M744 319 801 297 857 319 881 357 851 389 789 401 743 373Z"></path>
+            </g>
+            <path class="story-map-visual__route" d="M170 355 Q434 214 708 259 T817 223"></path>
+            <g class="story-map-visual__japan" transform="translate(804 179)">
+              <path d="M-13 14-6-4 3 2 16-17 26-7 15 8 2 19-5 34-14 27-8 20Z"></path>
+              <circle cx="6" cy="7" r="31"></circle>
+              <circle cx="6" cy="7" r="3.5"></circle>
+            </g>
+            <g class="story-map-visual__points">
+              <circle cx="799" cy="196" r="3"></circle>
+              <circle cx="807" cy="191" r="3"></circle>
+              <circle cx="813" cy="184" r="3"></circle>
+              <circle cx="819" cy="176" r="3"></circle>
+              <circle cx="822" cy="166" r="3"></circle>
+            </g>
+            <text x="680" y="158" class="story-map-visual__label">JAPAN / 日本</text>
+            <text x="46" y="474" class="story-map-visual__folio">WORLD FOLKLORE INDEX · 01</text>
+          </svg>
+          <span class="story-map-visual__count">10<small>STORIES</small></span>
+          <span class="story-map-visual__action">
+            探索地图
+            <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </span>
+        </a>
       </section>
 
       <section class="about" id="about" aria-labelledby="about-title">
