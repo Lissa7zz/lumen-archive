@@ -79,6 +79,11 @@ per story, so the same interaction remains practical as the collection grows.
 Search, category, area, and country filters can be combined and are stored in
 the URL.
 
+Each indexed story also links to `/story.html?id=<story-id>`, an independent
+reader for the complete literary retelling. The atlas loads only catalogue
+metadata and short previews; the reader fetches one story chunk and renders the
+Markdown-derived HTML with its source note and references.
+
 The default style is CARTO Dark Matter. Configure a different MapLibre style
 with `VITE_MAP_STYLE_URL`; the same page then works with another hosted
 OpenStreetMap-derived provider. `VITE_MAP_STYLE_FALLBACK_URL` defines the
@@ -153,6 +158,8 @@ src/
   timeline.css          five-era chronology wall
   legends.js            MapLibre story map and shared story interactions
   legends.css           map, index, and story-panel styles
+  story.js              complete-text story reader
+  reader.css            long-form reading layout
 scripts/
   build-catalog.mjs     homepage data, JSON chunks, and search index generation
   build-legends.mjs     lightweight legend catalogue, text chunks, and search index
@@ -161,6 +168,7 @@ scripts/
 public/data/            generated catalogue chunks and search index
 public/data/legends/    generated story catalogue, chunks, and search index
 public/artworks/        local thumbnail, preview, and large images
+content/legends/        source Markdown for the full-length story collection
 ```
 
 ## Artwork rights

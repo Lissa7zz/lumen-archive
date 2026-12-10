@@ -75,66 +75,74 @@ app.innerHTML = `
           </div>
         </div>
 
-        <div class="atlas-map-shell" data-atlas-shell>
-          <div
-            id="legend-map"
-            class="legend-map"
-            data-legend-map
-            aria-label="世界传说交互地图"
-          ></div>
+        <div class="atlas-map-layout">
+          <div class="atlas-map-shell" data-atlas-shell>
+            <div
+              id="legend-map"
+              class="legend-map"
+              data-legend-map
+              aria-label="世界传说交互地图"
+            ></div>
 
-          <div class="atlas-map-meta">
-            <span>MapLibre · OSM Derived</span>
-            <span data-map-provider>CARTO Dark Matter</span>
+            <div class="atlas-map-meta">
+              <span>MapLibre · OSM Derived</span>
+              <span data-map-provider>CARTO Dark Matter</span>
+            </div>
+
+            <div class="atlas-coordinate" aria-hidden="true">
+              <span data-atlas-longitude>20.0° E</span>
+              <span data-atlas-latitude>18.0° N</span>
+            </div>
+
+            <div class="atlas-key" aria-label="故事类型图例">
+              ${legendCategories
+                .map(
+                  (category) => `
+                    <span><i style="--legend-color:${category.color}"></i>${category.label}</span>
+                  `
+                )
+                .join("")}
+            </div>
+
+            <nav class="atlas-areas" aria-label="快速前往故事区域">
+              <button class="is-active" type="button" data-map-area="world" aria-pressed="true">
+                全球
+              </button>
+              ${legendAreas
+                .map(
+                  (area) => `
+                    <button type="button" data-map-area="${area.id}" aria-pressed="false">
+                      ${area.label}
+                    </button>
+                  `
+                )
+                .join("")}
+            </nav>
+
+            <div class="atlas-zoom" role="group" aria-label="地图缩放">
+              <button type="button" data-atlas-zoom-in aria-label="放大" title="放大">
+                <i data-lucide="plus" aria-hidden="true"></i>
+              </button>
+              <span data-atlas-zoom-readout aria-live="polite">100%</span>
+              <button type="button" data-atlas-zoom-out aria-label="缩小" title="缩小">
+                <i data-lucide="minus" aria-hidden="true"></i>
+              </button>
+              <button type="button" data-atlas-reset aria-label="返回世界视图" title="世界视图">
+                <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+              </button>
+            </div>
+
+            <div class="atlas-loader" data-map-loader role="status">
+              <span aria-hidden="true"></span>
+              <p data-map-loader-text>正在载入故事目录</p>
+              <button type="button" data-map-retry hidden>重新载入</button>
+            </div>
           </div>
 
-          <div class="atlas-coordinate" aria-hidden="true">
-            <span data-atlas-longitude>20.0° E</span>
-            <span data-atlas-latitude>18.0° N</span>
-          </div>
-
-          <div class="atlas-key" aria-label="故事类型图例">
-            ${legendCategories
-              .map(
-                (category) => `
-                  <span><i style="--legend-color:${category.color}"></i>${category.label}</span>
-                `
-              )
-              .join("")}
-          </div>
-
-          <nav class="atlas-areas" aria-label="快速前往故事区域">
-            <button class="is-active" type="button" data-map-area="world" aria-pressed="true">
-              全球
-            </button>
-            ${legendAreas
-              .map(
-                (area) => `
-                  <button type="button" data-map-area="${area.id}" aria-pressed="false">
-                    ${area.label}
-                  </button>
-                `
-              )
-              .join("")}
-          </nav>
-
-          <div class="atlas-zoom" role="group" aria-label="地图缩放">
-            <button type="button" data-atlas-zoom-in aria-label="放大" title="放大">
-              <i data-lucide="plus" aria-hidden="true"></i>
-            </button>
-            <span data-atlas-zoom-readout aria-live="polite">100%</span>
-            <button type="button" data-atlas-zoom-out aria-label="缩小" title="缩小">
-              <i data-lucide="minus" aria-hidden="true"></i>
-            </button>
-            <button type="button" data-atlas-reset aria-label="返回世界视图" title="世界视图">
-              <i data-lucide="rotate-ccw" aria-hidden="true"></i>
-            </button>
-          </div>
-
-          <div class="atlas-loader" data-map-loader role="status">
-            <span aria-hidden="true"></span>
-            <p data-map-loader-text>正在载入故事目录</p>
-            <button type="button" data-map-retry hidden>重新载入</button>
+          <div class="atlas-map-gutter" aria-hidden="true">
+            <span>MAP / 01</span>
+            <i></i>
+            <span>GLOBAL</span>
           </div>
         </div>
 
@@ -156,7 +164,7 @@ app.innerHTML = `
           </div>
           <p>
             搜索标题、地点、国家和故事正文，也可以组合故事类型、地域与国家筛选。
-            完整正文按数据块载入，不再随地图一起下载。
+            完整正文移至独立故事库，按故事单独载入。
           </p>
         </div>
 
@@ -310,8 +318,6 @@ const state = {
   searchIndexPromise: null,
   filterToken: 0,
   searchTimer: 0,
-  detailCache: new Map(),
-  chunkPromises: new Map(),
   mapLoaded: false,
   mapLoadTimer: 0,
   mapErrors: 0
@@ -591,24 +597,34 @@ function renderLegendList() {
       const category = getLegendCategory(legend.category);
       const selected = legend.id === state.selectedId;
       return `
-        <button
-          class="legend-row${selected ? " is-selected" : ""}"
-          type="button"
-          data-legend-open="${legend.id}"
-          aria-pressed="${selected}"
-        >
-          <span class="legend-row__number">${legend.number}</span>
-          <span class="legend-row__title">
-            <strong>${escapeHtml(legend.title)}</strong>
-            <small>${escapeHtml(legend.titleAlt)}</small>
-          </span>
-          <span class="legend-row__type" style="--legend-color:${category.color}">
-            <i></i>${category.label}
-          </span>
-          <span class="legend-row__place">${escapeHtml(legend.country)} · ${escapeHtml(legend.location)}</span>
-          <span class="legend-row__period">${escapeHtml(legend.period)}</span>
-          <i class="legend-row__arrow" data-lucide="arrow-right" aria-hidden="true"></i>
-        </button>
+        <article class="legend-row${selected ? " is-selected" : ""}">
+          <button
+            class="legend-row__open"
+            type="button"
+            data-legend-open="${legend.id}"
+            aria-pressed="${selected}"
+          >
+            <span class="legend-row__number">${legend.number}</span>
+            <span class="legend-row__title">
+              <strong>${escapeHtml(legend.title)}</strong>
+              <small>${escapeHtml(legend.titleAlt)}</small>
+            </span>
+            <span class="legend-row__type" style="--legend-color:${category.color}">
+              <i></i>${category.label}
+            </span>
+            <span class="legend-row__place">${escapeHtml(legend.country)} · ${escapeHtml(legend.location)}</span>
+            <span class="legend-row__period">${escapeHtml(legend.period)}</span>
+            <i class="legend-row__arrow" data-lucide="arrow-right" aria-hidden="true"></i>
+          </button>
+          <a
+            class="legend-row__read"
+            href="${escapeHtml(legend.storyUrl)}"
+            aria-label="阅读${escapeHtml(legend.title)}完整故事"
+          >
+            全文
+            <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </article>
       `;
     })
     .join("");
@@ -634,26 +650,8 @@ function clearAllFilters() {
   applyFilters();
 }
 
-function renderPanelLoading(legend) {
-  const category = getLegendCategory(legend.category);
-  panelIndex.textContent = `${legend.number} / ${String(state.manifest.total).padStart(2, "0")}`;
-  panelContent.innerHTML = `
-    <p class="legend-panel__type" style="--legend-color:${category.color}">
-      <i></i>${category.label} · ${escapeHtml(legend.country)}
-    </p>
-    <h2 id="legend-panel-title">${escapeHtml(legend.title)}</h2>
-    <p class="legend-panel__alt">${escapeHtml(legend.titleAlt)}</p>
-    <div class="legend-panel__loading">
-      <span></span>
-      <p>正在载入故事正文</p>
-    </div>
-  `;
-  panelContent.scrollTop = 0;
-}
-
 function renderPanel(legend) {
   const category = getLegendCategory(legend.category);
-  const index = state.catalog.findIndex((entry) => entry.id === legend.id);
   panelIndex.textContent = `${legend.number} / ${String(state.manifest.total).padStart(2, "0")}`;
   panelContent.innerHTML = `
     <p class="legend-panel__type" style="--legend-color:${category.color}">
@@ -665,41 +663,32 @@ function renderPanel(legend) {
     <dl class="legend-panel__facts">
       <div><dt>国家 / 地区</dt><dd>${escapeHtml(legend.country)}</dd></div>
       <div><dt>地点</dt><dd>${escapeHtml(legend.location)}</dd></div>
-      <div><dt>时期 / 载体</dt><dd>${escapeHtml(legend.period)}</dd></div>
-      <div><dt>坐标</dt><dd>${Math.abs(legend.latitude).toFixed(2)}° ${legend.latitude >= 0 ? "N" : "S"} / ${Math.abs(legend.longitude).toFixed(2)}° ${legend.longitude >= 0 ? "E" : "W"}</dd></div>
+      <div><dt>母题</dt><dd>${escapeHtml(legend.motif)}</dd></div>
+      <div><dt>跨度</dt><dd>${escapeHtml(legend.span)}</dd></div>
     </dl>
-    <div class="legend-panel__story">
-      ${legend.story.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("")}
-    </div>
+    <p class="legend-panel__summary-label">故事摘要</p>
+    <p class="legend-panel__summary">${escapeHtml(legend.lead)}</p>
     <aside class="legend-panel__note">
       <span>流传注记</span>
       <p>${escapeHtml(legend.note)}</p>
     </aside>
-    <p class="legend-panel__counter">${String(index + 1).padStart(2, "0")} / ${String(state.catalog.length).padStart(2, "0")}</p>
+    <a class="legend-panel__read" href="${escapeHtml(legend.storyUrl)}">
+      <span>
+        <small>完整文本故事库</small>
+        阅读《${escapeHtml(legend.title)}》
+      </span>
+      <i data-lucide="arrow-right" aria-hidden="true"></i>
+    </a>
+    <p class="legend-panel__counter">约 ${legend.readingMinutes} 分钟阅读</p>
   `;
+  refreshIcons();
   panelContent.scrollTop = 0;
-}
-
-function renderPanelError(legend) {
-  const category = getLegendCategory(legend.category);
-  panelIndex.textContent = `${legend.number} / ${String(state.manifest.total).padStart(2, "0")}`;
-  panelContent.innerHTML = `
-    <p class="legend-panel__type" style="--legend-color:${category.color}">
-      <i></i>${category.label} · ${escapeHtml(legend.country)}
-    </p>
-    <h2 id="legend-panel-title">${escapeHtml(legend.title)}</h2>
-    <p class="legend-panel__alt">${escapeHtml(legend.titleAlt)}</p>
-    <aside class="legend-panel__note">
-      <span>正文暂未载入</span>
-      <p>故事数据块读取失败，请检查网络后重新打开这条故事。</p>
-    </aside>
-  `;
 }
 
 function updateSelectedElements() {
   document.querySelectorAll("[data-legend-open]").forEach((row) => {
     const active = row.dataset.legendOpen === state.selectedId;
-    row.classList.toggle("is-selected", active);
+    row.closest(".legend-row")?.classList.toggle("is-selected", active);
     row.setAttribute("aria-pressed", String(active));
   });
 
@@ -718,7 +707,7 @@ function openPanel(legend, focusPanel = false) {
   panel.classList.add("is-open");
   panel.setAttribute("aria-hidden", "false");
   shell.classList.add("has-selection");
-  renderPanelLoading(legend);
+  renderPanel(legend);
   updateSelectedElements();
   updateCoordinateReadout();
 
@@ -752,22 +741,7 @@ function closePanel(restoreFocus = true) {
   }
 }
 
-async function loadLegendDetail(legend) {
-  if (state.detailCache.has(legend.id)) return state.detailCache.get(legend.id);
-  if (!state.chunkPromises.has(legend.chunk)) {
-    state.chunkPromises.set(
-      legend.chunk,
-      fetchJson(legend.chunk).then((chunk) => {
-        chunk.forEach((entry) => state.detailCache.set(entry.id, entry));
-        return chunk;
-      })
-    );
-  }
-  await state.chunkPromises.get(legend.chunk);
-  return state.detailCache.get(legend.id);
-}
-
-async function selectLegend(id, options = {}) {
+function selectLegend(id, options = {}) {
   const legend = state.catalogById.get(id);
   if (!legend) return;
   openPanel(legend, options.focusPanel ?? false);
@@ -786,13 +760,6 @@ async function selectLegend(id, options = {}) {
 
   if (window.matchMedia("(max-width: 760px)").matches) {
     shell.scrollIntoView({ behavior: "smooth", block: "center" });
-  }
-
-  try {
-    const detail = await loadLegendDetail(legend);
-    if (state.selectedId === id && detail) renderPanel(detail);
-  } catch {
-    if (state.selectedId === id) renderPanelError(legend);
   }
 }
 

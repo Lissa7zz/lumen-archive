@@ -11,9 +11,16 @@
     "country": "日本",
     "location": "高千穗 · 宫崎县",
     "region": "九州",
-    "longitude": 131.31,
-    "latitude": 32.71,
+    "longitude": 131.23,
+    "latitude": 32.42,
     "period": "记纪神话",
+    "lead": "太阳隐入岩洞，世界便只剩下长夜。",
+    "note": "不同《古事记》《日本书纪》版本对洞外细节略有差异，但“天照复出”是共同核心。",
+    "motif": "隐没的光 / 闭门 / 以笑破禁",
+    "coordinateLabel": "北纬 32.42°，东经 131.23°（日向·高千穗·天安河原）",
+    "span": "8 世纪—至今",
+    "readingMinutes": 3,
+    "storyUrl": "story.html?id=amaterasu",
     "chunk": "data/legends/chunks/legends-001.json"
   },
   {
@@ -28,10 +35,17 @@
     "country": "日本",
     "location": "出云 · 岛根县",
     "region": "山阴",
-    "longitude": 132.85,
-    "latitude": 35.23,
+    "longitude": 132.95,
+    "latitude": 35.25,
     "period": "记纪神话",
-    "chunk": "data/legends/chunks/legends-001.json"
+    "lead": "八头八尾的巨蛇，在出云的河畔索要祭品。",
+    "note": "故事见于《古事记》《日本书纪》，地点通常与岛根县斐伊川流域相连。",
+    "motif": "以酒为兵 / 八首之醉 / 尾中藏剑",
+    "coordinateLabel": "北纬 35.25°，东经 132.95°（出云·斐伊川上游）",
+    "span": "8 世纪—至今（酒造家口传另计）",
+    "readingMinutes": 3,
+    "storyUrl": "story.html?id=orochi",
+    "chunk": "data/legends/chunks/legends-002.json"
   },
   {
     "id": "white-hare",
@@ -45,10 +59,17 @@
     "country": "日本",
     "location": "因幡 · 鸟取县",
     "region": "山阴",
-    "longitude": 134.24,
-    "latitude": 35.5,
+    "longitude": 134.05,
+    "latitude": 35.58,
     "period": "记纪神话",
-    "chunk": "data/legends/chunks/legends-001.json"
+    "lead": "一只被剥去皮毛的白兔，在海岸等待拯救。",
+    "note": "白兔兼具动物故事与神婚叙事的特征，现在仍是鸟取县最广为流传的神话之一。",
+    "motif": "渡海的欺骗 / 剥皮 / 花粉医皮",
+    "coordinateLabel": "北纬 35.58°，东经 134.05°（因幡·淤岐岛对岸）",
+    "span": "8 世纪—至今",
+    "readingMinutes": 3,
+    "storyUrl": "story.html?id=white-hare",
+    "chunk": "data/legends/chunks/legends-003.json"
   },
   {
     "id": "urashima",
@@ -62,10 +83,17 @@
     "country": "日本",
     "location": "丹后 · 京都府北部",
     "region": "近畿",
-    "longitude": 135.18,
-    "latitude": 35.56,
+    "longitude": 135.15,
+    "latitude": 35.63,
     "period": "御伽草子",
-    "chunk": "data/legends/chunks/legends-001.json"
+    "lead": "从龙宫归来的人，已经找不到自己的时代。",
+    "note": "“龙宫时间”与“禁止打开的匣子”在世界民间故事中都很常见，日本版本定型于《御伽草子》。",
+    "motif": "时间差 / 三层封 / 开箱即老",
+    "coordinateLabel": "北纬 35.63°，东经 135.15°（丹后·网野）",
+    "span": "8 世纪—室町—现代改编",
+    "readingMinutes": 3,
+    "storyUrl": "story.html?id=urashima",
+    "chunk": "data/legends/chunks/legends-004.json"
   },
   {
     "id": "hagoromo",
@@ -79,10 +107,17 @@
     "country": "日本",
     "location": "三保松原 · 静冈县",
     "region": "东海",
-    "longitude": 138.51,
-    "latitude": 35.01,
+    "longitude": 138.49,
+    "latitude": 35,
     "period": "口头传说",
-    "chunk": "data/legends/chunks/legends-001.json"
+    "lead": "松枝上的一件羽衣，把天女留在了人间。",
+    "note": "羽衣故事遍布日本海岸与山地，细节常随地方变化；三保松原版本最为人熟知。",
+    "motif": "窃衣 / 以舞为赎 / 留线",
+    "coordinateLabel": "北纬 35.00°，东经 138.49°（骏河·三保松原）",
+    "span": "中世—至今",
+    "readingMinutes": 3,
+    "storyUrl": "story.html?id=hagoromo",
+    "chunk": "data/legends/chunks/legends-005.json"
   },
   {
     "id": "momotaro",
@@ -96,10 +131,17 @@
     "country": "日本",
     "location": "吉备 · 冈山县",
     "region": "中国地方",
-    "longitude": 133.82,
-    "latitude": 34.67,
+    "longitude": 133.93,
+    "latitude": 34.66,
     "period": "民间故事",
-    "chunk": "data/legends/chunks/legends-001.json"
+    "lead": "从桃子里诞生的孩子，带着伙伴走向鬼岛。",
+    "note": "桃太郎有多个文本版本，伙伴、结局和细节不尽相同；冈山与桃的栽培传统关系尤其紧密。",
+    "motif": "漂流之子 / 黍团子结盟 / 鬼的定义",
+    "coordinateLabel": "北纬 34.66°，东经 133.93°（吉备·冈山；鬼城山约 34.75°，133.98°）",
+    "span": "江户中期—至今",
+    "readingMinutes": 4,
+    "storyUrl": "story.html?id=momotaro",
+    "chunk": "data/legends/chunks/legends-006.json"
   },
   {
     "id": "issun-boshi",
@@ -114,9 +156,16 @@
     "location": "难波 · 大阪市",
     "region": "近畿",
     "longitude": 135.5,
-    "latitude": 34.68,
+    "latitude": 34.69,
     "period": "室町物语",
-    "chunk": "data/legends/chunks/legends-001.json"
+    "lead": "身高只有一寸，却敢以小针剑走向京都。",
+    "note": "故事属于“小英雄”类型，常见于《御伽草子》与后来的绘本版本，地名对应具有地方附会色彩。",
+    "motif": "极小之身 / 以针为刀 / 被吞与反噬",
+    "coordinateLabel": "北纬 34.69°，东经 135.50°（难波·大阪）",
+    "span": "室町—江户—现代绘本",
+    "readingMinutes": 4,
+    "storyUrl": "story.html?id=issun-boshi",
+    "chunk": "data/legends/chunks/legends-007.json"
   },
   {
     "id": "kappa",
@@ -130,10 +179,17 @@
     "country": "日本",
     "location": "远野 · 岩手县",
     "region": "东北",
-    "longitude": 141.53,
+    "longitude": 141.54,
     "latitude": 39.33,
     "period": "口承怪谈",
-    "chunk": "data/legends/chunks/legends-001.json"
+    "lead": "稻田边的小水神，有时顽皮，也守承诺。",
+    "note": "远野物语由柳田国男整理，但河童信仰在九州到东北广泛存在，各地名字和性情不同。",
+    "motif": "以物易工 / 契约的口粮 / 三指手印",
+    "coordinateLabel": "北纬 39.33°，东经 141.54°（陆中·远野·松崎村）",
+    "span": "明治末—昭和（采集笔记）",
+    "readingMinutes": 3,
+    "storyUrl": "story.html?id=kappa",
+    "chunk": "data/legends/chunks/legends-008.json"
   },
   {
     "id": "yuki-onna",
@@ -147,10 +203,17 @@
     "country": "日本",
     "location": "越后 · 新潟县",
     "region": "北陆",
-    "longitude": 138.8,
-    "latitude": 37.13,
+    "longitude": 139.06,
+    "latitude": 37.9,
     "period": "雪国怪谈",
-    "chunk": "data/legends/chunks/legends-001.json"
+    "lead": "雪夜里出现的女人，会带走看见她的人。",
+    "note": "雪女并非单一固定文本，而是雪国各地口传观念的集合；小泉八云版本是最通行的文学版本。",
+    "motif": "禁言之诺 / 冷手 / 门缝",
+    "coordinateLabel": "北纬 37.90°，东经 139.06°（越后·蒲原一带）",
+    "span": "江户末—明治（小泉八云采写）—现代",
+    "readingMinutes": 3,
+    "storyUrl": "story.html?id=yuki-onna",
+    "chunk": "data/legends/chunks/legends-009.json"
   },
   {
     "id": "kuchisake-onna",
@@ -164,10 +227,17 @@
     "country": "日本",
     "location": "岐阜 · 爱知",
     "region": "中部",
-    "longitude": 136.72,
+    "longitude": 136.76,
     "latitude": 35.42,
     "period": "1979 年都市传说",
-    "chunk": "data/legends/chunks/legends-001.json"
+    "lead": "“我漂亮吗？”成为昭和末年最著名的街头问题。",
+    "note": "流传高峰在 1979 年，以岐阜、爱知一带最集中；媒体与儿童间的口头传播共同放大了故事。",
+    "motif": "口罩 / 三次问答 / \"普通\"",
+    "coordinateLabel": "北纬 35.42°，东经 136.76°（岐阜·名古屋一带）",
+    "span": "1979 年春—至今（网络再版）",
+    "readingMinutes": 4,
+    "storyUrl": "story.html?id=kuchisake-onna",
+    "chunk": "data/legends/chunks/legends-010.json"
   },
   {
     "id": "niulang-zhinv",
@@ -181,10 +251,17 @@
     "country": "中国",
     "location": "沂源 · 山东省",
     "region": "华北",
-    "longitude": 118.17,
+    "longitude": 118.16,
     "latitude": 36.18,
     "period": "中国民间传说",
-    "chunk": "data/legends/chunks/legends-002.json"
+    "lead": "一条银河隔开相爱的人，也留下每年一次的相会。",
+    "note": "故事在诗词、戏曲与地方口传中版本众多；七夕节俗并不只来自这一则传说。",
+    "motif": "织与耕 / 划河为界 / 一年一会",
+    "coordinateLabel": "北纬 36.18°，东经 118.16°（沂源·燕崖；传说另系于南阳、西安昆明池）",
+    "span": "诗经时代—至今",
+    "readingMinutes": 3,
+    "storyUrl": "story.html?id=niulang-zhinv",
+    "chunk": "data/legends/chunks/legends-011.json"
   },
   {
     "id": "white-snake",
@@ -201,7 +278,14 @@
     "longitude": 120.15,
     "latitude": 30.24,
     "period": "民间传说 / 戏曲",
-    "chunk": "data/legends/chunks/legends-002.json"
+    "lead": "断桥的一场雨，让化为人形的白蛇走进了人间。",
+    "note": "白蛇故事在话本、传奇、戏曲和影视中不断改写，人物善恶与结局并不完全固定。",
+    "motif": "异类婚 / 以塔镇之 / 名分",
+    "coordinateLabel": "北纬 30.24°，东经 120.15°（临安·西湖；金山寺在镇江）",
+    "span": "宋人说话—明末—清—今",
+    "readingMinutes": 4,
+    "storyUrl": "story.html?id=white-snake",
+    "chunk": "data/legends/chunks/legends-012.json"
   },
   {
     "id": "meng-jiangnu",
@@ -216,9 +300,16 @@
     "location": "山海关 · 河北",
     "region": "华北",
     "longitude": 119.75,
-    "latitude": 40.01,
+    "latitude": 40,
     "period": "中国民间传说",
-    "chunk": "data/legends/chunks/legends-002.json"
+    "lead": "一段哭声撼动城墙，也把无名劳役者留在了记忆里。",
+    "note": "传说的早期形态可追溯到更古老的“杞梁妻”故事，后世才逐渐与长城和秦代劳役相连。",
+    "motif": "哭崩 / 认骨 / 层累",
+    "coordinateLabel": "北纬 40.00°，东经 119.75°（山海关·姜女庙；本事初系于齐）",
+    "span": "春秋—汉—唐—明—今",
+    "readingMinutes": 3,
+    "storyUrl": "story.html?id=meng-jiangnu",
+    "chunk": "data/legends/chunks/legends-013.json"
   },
   {
     "id": "butterfly-lovers",
@@ -235,7 +326,14 @@
     "longitude": 120.87,
     "latitude": 30.03,
     "period": "中国民间传说",
-    "chunk": "data/legends/chunks/legends-002.json"
+    "lead": "两个无法在人间相守的人，最终化为并飞的蝴蝶。",
+    "note": "梁祝在戏曲、音乐和地方叙事中有大量变体，“化蝶”是最具代表性的文学结尾之一。",
+    "motif": "同窗 / 错认 / 蝶化",
+    "coordinateLabel": "北纬 30.03°，东经 120.87°（上虞·祝家庄；墓在鄞县）",
+    "span": "唐《宣室志》—宋庙记—今",
+    "readingMinutes": 7,
+    "storyUrl": "story.html?id=butterfly-lovers",
+    "chunk": "data/legends/chunks/legends-014.json"
   },
   {
     "id": "headless-horseman",
@@ -252,7 +350,14 @@
     "longitude": -73.86,
     "latitude": 41.09,
     "period": "19 世纪文学传说",
-    "chunk": "data/legends/chunks/legends-002.json"
+    "lead": "雾中的马蹄声，把人一路赶向无灯的桥头。",
+    "note": "无头骑士并非纯粹口传古神话，而是欧文在欧洲民间母题基础上创作的文学故事。",
+    "motif": "归来的亡灵 / 集体驱逐 / 南瓜与铁",
+    "coordinateLabel": "北纬 41.09°，西经 73.86°（纽约州·沉睡谷）",
+    "span": "1790 年代口传—1820 年成文—今",
+    "readingMinutes": 3,
+    "storyUrl": "story.html?id=headless-horseman",
+    "chunk": "data/legends/chunks/legends-015.json"
   },
   {
     "id": "mothman",
@@ -269,7 +374,14 @@
     "longitude": -82.14,
     "latitude": 38.84,
     "period": "1966—1967 年",
-    "chunk": "data/legends/chunks/legends-002.json"
+    "lead": "红色眼睛的巨影，被一些人视作灾难来临前的预兆。",
+    "note": "没有可靠证据证明天蛾人存在；它的传播与媒体报道、地方记忆和银桥事故紧密相连。",
+    "motif": "红眼 / 预兆 / 桥",
+    "coordinateLabel": "北纬 38.84°，西经 82.14°（西弗吉尼亚州·波因特普莱森特）",
+    "span": "1966 年 11 月—1967 年 12 月—今",
+    "readingMinutes": 3,
+    "storyUrl": "story.html?id=mothman",
+    "chunk": "data/legends/chunks/legends-016.json"
   },
   {
     "id": "la-llorona",
@@ -283,10 +395,17 @@
     "country": "美国 / 墨西哥",
     "location": "格兰德河 · 美墨边境",
     "region": "西南边境",
-    "longitude": -106.49,
-    "latitude": 31.76,
+    "longitude": -100.9,
+    "latitude": 29.3,
     "period": "西语美洲口传",
-    "chunk": "data/legends/chunks/legends-002.json"
+    "lead": "河边的哭声，让她不断寻找已经失去的孩子。",
+    "note": "La Llorona 在墨西哥、美国西南部和更广泛西语美洲地区都有变体，不宜简化为单一固定版本。",
+    "motif": "杀子之母 / 河边哭 / 失落的复数",
+    "coordinateLabel": "北纬 29.30°，西经 100.90°（格兰德河下游一带；传说遍布墨西哥全境）",
+    "span": "前哥伦布时期—殖民期—今",
+    "readingMinutes": 3,
+    "storyUrl": "story.html?id=la-llorona",
+    "chunk": "data/legends/chunks/legends-017.json"
   },
   {
     "id": "anansi",
@@ -300,10 +419,17 @@
     "country": "加纳",
     "location": "阿散蒂地区",
     "region": "西非",
-    "longitude": -1.57,
-    "latitude": 6.68,
+    "longitude": -1.6,
+    "latitude": 6.7,
     "period": "阿坎口头传统",
-    "chunk": "data/legends/chunks/legends-002.json"
+    "lead": "一只小蜘蛛用机智取得故事，也把故事带给了世界。",
+    "note": "阿南西兼具神性、骗子与讲述者属性，故事的具体结构随阿坎及非洲侨民社群而变化。",
+    "motif": "以智换物 / 粘胶之囚 / 故事作货币",
+    "coordinateLabel": "北纬 6.70°，西经 1.60°（阿散蒂地区·库马西一带）",
+    "span": "口传时代—1870 年代采集—今",
+    "readingMinutes": 4,
+    "storyUrl": "story.html?id=anansi",
+    "chunk": "data/legends/chunks/legends-018.json"
   },
   {
     "id": "mami-wata",
@@ -317,10 +443,17 @@
     "country": "尼日利亚",
     "location": "尼日尔河三角洲",
     "region": "西非",
-    "longitude": 7.05,
-    "latitude": 4.82,
+    "longitude": 6.3,
+    "latitude": 4.8,
     "period": "西非水神信仰",
-    "chunk": "data/legends/chunks/legends-002.json"
+    "lead": "她带来财富与疗愈，也可能索取无法偿还的代价。",
+    "note": "Mami Wata 不是单一民族或单一文本中的固定神祇，而是一组跨区域、不断变化的水灵信仰。",
+    "motif": "水神择人 / 镜与梳 / 舶来之物",
+    "coordinateLabel": "北纬 4.80°，东经 6.30°（尼日尔河三角洲）",
+    "span": "19 世纪—殖民期—今",
+    "readingMinutes": 3,
+    "storyUrl": "story.html?id=mami-wata",
+    "chunk": "data/legends/chunks/legends-019.json"
   },
   {
     "id": "grootslang",
@@ -335,8 +468,15 @@
     "location": "里赫特斯费尔德 · 北开普省",
     "region": "南部非洲",
     "longitude": 17.2,
-    "latitude": -28.3,
+    "latitude": -28.5,
     "period": "南非地方传说",
-    "chunk": "data/legends/chunks/legends-002.json"
+    "lead": "地底洞穴中的巨蛇，守护着钻石与失落的水源。",
+    "note": "格鲁特兰主要通过地方传闻、旅游叙事和现代怪物文学传播，缺乏统一的历史文本。",
+    "motif": "洞穴巨兽 / 宝石之贪 / 封洞",
+    "coordinateLabel": "南纬 28.50°，东经 17.20°（北开普·里赫特斯费尔德一带）",
+    "span": "19 世纪口传—矿脉时代—今",
+    "readingMinutes": 3,
+    "storyUrl": "story.html?id=grootslang",
+    "chunk": "data/legends/chunks/legends-020.json"
   }
 ]

@@ -156,6 +156,14 @@ for (const legend of legendChunkRecords) {
     `Missing legend story body: ${legend.id}`
   );
   check(Boolean(legend.note), `Missing legend source note: ${legend.id}`);
+  check(
+    typeof legend.fullHtml === "string" && legend.fullHtml.length > 1000,
+    `Missing expanded legend HTML: ${legend.id}`
+  );
+  check(
+    Number.isFinite(legend.textLength) && legend.textLength > 500,
+    `Expanded legend text is unexpectedly short: ${legend.id}`
+  );
 }
 
 const expectedImages = new Set();

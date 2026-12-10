@@ -26,7 +26,8 @@
   },
   "dependencies": {
     "lucide": "^0.468.0",
-    "maplibre-gl": "^6.20.0"
+    "maplibre-gl": "^6.20.0",
+    "marked": "^18.4.1"
   },
   "devDependencies": {
     "happy-dom": "^21.0.4",

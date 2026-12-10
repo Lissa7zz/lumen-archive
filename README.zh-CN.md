@@ -66,6 +66,10 @@
 Source 与聚合图层渲染地点，不再为每则故事创建一个 DOM 标记；故事增多后仍可
 保持地图操作顺畅。搜索、类型、地域和国家筛选可以组合，并同步到 URL。
 
+每则索引故事都有独立的 `/story.html?id=<story-id>` 阅读入口。地图只加载
+目录与短摘要，完整故事库在打开具体故事时再读取对应正文块，并展示 Markdown
+重述、附注和参考信息。
+
 默认底图为 CARTO Dark Matter。通过 `VITE_MAP_STYLE_URL` 可以换成其他兼容
 MapLibre 的托管 OSM 样式；主样式无法读取时会自动切换到
 `VITE_MAP_STYLE_FALLBACK_URL`。示例见 `.env.example`。
@@ -132,6 +136,8 @@ src/
   timeline.css          五阶段年代展墙样式
   legends.js            MapLibre 故事地图与共享故事交互
   legends.css           异闻地图、索引与详情面板样式
+  story.js              完整故事全文阅读页
+  reader.css            长文阅读版式
 scripts/
   build-catalog.mjs     首页数据、分块 JSON 与搜索索引生成
   build-legends.mjs     轻量故事目录、正文分块与搜索索引生成
@@ -140,6 +146,7 @@ scripts/
 public/data/            生成后的作品分块与搜索索引
 public/data/legends/    生成后的故事目录、正文分块与搜索索引
 public/artworks/        本地缩略图、预览图与高清图
+content/legends/        完整故事重述的 Markdown 源文件
 ```
 
 ## 作品权利声明

@@ -1,6 +1,6 @@
 {
   "total": 20,
-  "chunkSize": 10,
+  "chunkSize": 1,
   "countryCount": 7,
   "categories": [
     {
@@ -115,14 +115,122 @@
   "chunks": [
     {
       "file": "data/legends/chunks/legends-001.json",
-      "count": 10,
+      "count": 1,
       "firstNumber": "01",
-      "lastNumber": "10"
+      "lastNumber": "01"
     },
     {
       "file": "data/legends/chunks/legends-002.json",
-      "count": 10,
+      "count": 1,
+      "firstNumber": "02",
+      "lastNumber": "02"
+    },
+    {
+      "file": "data/legends/chunks/legends-003.json",
+      "count": 1,
+      "firstNumber": "03",
+      "lastNumber": "03"
+    },
+    {
+      "file": "data/legends/chunks/legends-004.json",
+      "count": 1,
+      "firstNumber": "04",
+      "lastNumber": "04"
+    },
+    {
+      "file": "data/legends/chunks/legends-005.json",
+      "count": 1,
+      "firstNumber": "05",
+      "lastNumber": "05"
+    },
+    {
+      "file": "data/legends/chunks/legends-006.json",
+      "count": 1,
+      "firstNumber": "06",
+      "lastNumber": "06"
+    },
+    {
+      "file": "data/legends/chunks/legends-007.json",
+      "count": 1,
+      "firstNumber": "07",
+      "lastNumber": "07"
+    },
+    {
+      "file": "data/legends/chunks/legends-008.json",
+      "count": 1,
+      "firstNumber": "08",
+      "lastNumber": "08"
+    },
+    {
+      "file": "data/legends/chunks/legends-009.json",
+      "count": 1,
+      "firstNumber": "09",
+      "lastNumber": "09"
+    },
+    {
+      "file": "data/legends/chunks/legends-010.json",
+      "count": 1,
+      "firstNumber": "10",
+      "lastNumber": "10"
+    },
+    {
+      "file": "data/legends/chunks/legends-011.json",
+      "count": 1,
       "firstNumber": "11",
+      "lastNumber": "11"
+    },
+    {
+      "file": "data/legends/chunks/legends-012.json",
+      "count": 1,
+      "firstNumber": "12",
+      "lastNumber": "12"
+    },
+    {
+      "file": "data/legends/chunks/legends-013.json",
+      "count": 1,
+      "firstNumber": "13",
+      "lastNumber": "13"
+    },
+    {
+      "file": "data/legends/chunks/legends-014.json",
+      "count": 1,
+      "firstNumber": "14",
+      "lastNumber": "14"
+    },
+    {
+      "file": "data/legends/chunks/legends-015.json",
+      "count": 1,
+      "firstNumber": "15",
+      "lastNumber": "15"
+    },
+    {
+      "file": "data/legends/chunks/legends-016.json",
+      "count": 1,
+      "firstNumber": "16",
+      "lastNumber": "16"
+    },
+    {
+      "file": "data/legends/chunks/legends-017.json",
+      "count": 1,
+      "firstNumber": "17",
+      "lastNumber": "17"
+    },
+    {
+      "file": "data/legends/chunks/legends-018.json",
+      "count": 1,
+      "firstNumber": "18",
+      "lastNumber": "18"
+    },
+    {
+      "file": "data/legends/chunks/legends-019.json",
+      "count": 1,
+      "firstNumber": "19",
+      "lastNumber": "19"
+    },
+    {
+      "file": "data/legends/chunks/legends-020.json",
+      "count": 1,
+      "firstNumber": "20",
       "lastNumber": "20"
     }
   ]

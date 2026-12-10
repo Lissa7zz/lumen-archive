@@ -33,8 +33,10 @@ NASA, or any museum or archive referenced by the project.
 ## Software dependencies
 
 Third-party JavaScript packages remain subject to their own licenses as
-distributed through npm. The project uses Vite, Lucide, Sharp, and MapLibre GL
-JS. MapLibre GL JS is distributed under the BSD 3-Clause License.
+distributed through npm. The project uses Vite, Lucide, Sharp, Marked, and
+MapLibre GL JS. MapLibre GL JS is distributed under the BSD 3-Clause License.
+Marked is distributed under the MIT License and is used at build time to turn
+the story source Markdown into reader HTML.
 
 ## Story atlas basemap
 

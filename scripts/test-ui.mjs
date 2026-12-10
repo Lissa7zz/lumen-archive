@@ -276,7 +276,45 @@ async function testLegends() {
   );
   assert(
     document.querySelector("#legend-panel-title")?.textContent === "天蛾人",
-    "Story detail should load the selected chunk on demand"
+    "Story preview should render from the lightweight catalogue"
+  );
+  assert(
+    document
+      .querySelector(".legend-panel__read")
+      ?.getAttribute("href")
+      ?.includes("story.html?id=mothman"),
+    "Story preview should link to the complete-text reader"
+  );
+}
+
+async function testStoryReader() {
+  const { window, document } = createPage(
+    "http://127.0.0.1:4173/story.html?id=white-snake",
+    "story-app"
+  );
+  await loadBundle(bundlePath("story"));
+  await wait(500);
+
+  assert(
+    document.querySelectorAll("[data-reader-select]").length >= 20,
+    "Story reader should expose the complete-text catalogue"
+  );
+  assert(
+    document.querySelector(".reader-article h1")?.textContent === "白蛇传",
+    "Story reader should load a story from the URL"
+  );
+  assert(
+    document.querySelectorAll(".reader-article__body p").length > 5,
+    "Story reader should render the expanded Markdown body"
+  );
+
+  document
+    .querySelector('.reader-index__item[data-reader-select="mothman"]')
+    .click();
+  await wait(300);
+  assert(
+    document.querySelector(".reader-article h1")?.textContent === "天蛾人",
+    "Story reader navigation should load another full story"
   );
 }
 
@@ -285,8 +323,9 @@ try {
   await testArchive();
   await testTimeline();
   await testLegends();
+  await testStoryReader();
   console.log(
-    "UI smoke tests OK: homepage, archive, deep links, timeline, and legend atlas."
+    "UI smoke tests OK: homepage, archive, deep links, timeline, legend atlas, and story reader."
   );
 } finally {
   globalThis.fetch = nativeFetch;
