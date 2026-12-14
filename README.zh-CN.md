@@ -132,6 +132,8 @@ src/
   data/world-collection.json  生成后的克利夫兰 CC0 馆藏
   main.js               页面渲染、搜索、时间轴与图像查看器
   styles.css            响应式站点与查看器样式
+  homepage.js           首页策展内容与页面结构
+  home.css              产品式首页视觉布局
   timeline.js           完整时间轴数据加载与滚动追踪
   timeline.css          五阶段年代展墙样式
   legends.js            MapLibre 故事地图与共享故事交互

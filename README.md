@@ -154,6 +154,8 @@ src/
   data/world-collection.json  generated CC0 museum records
   main.js               page rendering, search, timeline, and image viewer
   styles.css            responsive site and viewer styles
+  homepage.js           homepage editorial composition
+  home.css              product-style homepage layout
   timeline.js           full chronology loading and scroll tracking
   timeline.css          five-era chronology wall
   legends.js            MapLibre story map and shared story interactions

@@ -1,4 +1,5 @@
 import "./styles.css";
+import "./home.css";
 import {
   createIcons,
   ArrowDown,
@@ -18,12 +19,13 @@ import {
 } from "lucide";
 import { featuredArtwork, worksByYear } from "./data/artworks.js";
 import { eras } from "./data/eras.js";
+import { createHomepageMarkup } from "./homepage.js";
 
 const app = document.querySelector("#app");
 
 app.innerHTML = `
   <div class="site-shell">
-    <header class="site-header" data-header>
+    <header class="site-header home-header" data-header>
       <a class="brand" href="#top" aria-label="光迹美术馆首页">
         <span class="brand__mark">L/A</span>
         <span class="brand__text">
@@ -32,11 +34,11 @@ app.innerHTML = `
         </span>
       </a>
       <nav class="site-nav" aria-label="主导航">
-        <a href="#collection">展墙</a>
+        <a href="#collection">典藏</a>
         <a href="timeline.html">时间轴</a>
-        <a href="archive.html">完整目录</a>
+        <a href="archive.html">目录</a>
         <a href="legends.html">异闻地图</a>
-        <a href="#about">关于</a>
+        <a href="story.html?id=amaterasu">全文库</a>
       </nav>
       <div class="header-tools">
         <label class="search-field">
@@ -421,6 +423,15 @@ app.innerHTML = `
     </div>
   </div>
 `;
+
+const homepage = document.createElement("main");
+homepage.id = "top";
+homepage.innerHTML = createHomepageMarkup({
+  featuredArtwork,
+  works: worksByYear,
+  eras
+});
+app.querySelector("main").replaceWith(homepage);
 
 const iconSet = {
   ArrowDown,

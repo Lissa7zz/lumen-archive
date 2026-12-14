@@ -120,8 +120,16 @@ async function testHome() {
     "Homepage should render 12 curated works"
   );
   assert(
-    document.querySelectorAll(".timeline-era-tile").length === 5,
-    "Homepage should render five era entry tiles"
+    document.querySelectorAll(".home-work").length === 3,
+    "Homepage should feature three primary collection works"
+  );
+  assert(
+    document.querySelectorAll(".home-time__eras li").length === 5,
+    "Homepage should explain the five chronology eras"
+  );
+  assert(
+    Boolean(document.querySelector(".home-stories") && document.querySelector(".home-open")),
+    "Homepage should explain the story atlas and open archive"
   );
   assert(
     document.querySelector("[data-catalog-total]")?.textContent === "322",
