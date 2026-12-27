@@ -1111,6 +1111,11 @@ async function initialize() {
     readUrlState();
     populateCountryFilter();
     await applyFilters();
+    if ("requestIdleCallback" in window) {
+      requestIdleCallback(() => loadSearchIndex(), { timeout: 2500 });
+    } else {
+      window.setTimeout(() => loadSearchIndex(), 1200);
+    }
     await startMap();
 
     const hashId = decodeURIComponent(window.location.hash.slice(1));
