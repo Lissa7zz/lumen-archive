@@ -1,25 +1,25 @@
 {
-  "total": 20,
+  "total": 100,
   "chunkSize": 1,
-  "countryCount": 7,
+  "countryCount": 39,
   "categories": [
     {
       "id": "myth",
       "label": "神话",
       "color": "#84a9a0",
-      "count": 6
+      "count": 53
     },
     {
       "id": "folk",
       "label": "民间怪谈",
       "color": "#e35434",
-      "count": 12
+      "count": 38
     },
     {
       "id": "urban",
       "label": "都市怪谈",
       "color": "#d6b86e",
-      "count": 2
+      "count": 9
     }
   ],
   "areas": [
@@ -31,7 +31,7 @@
         32
       ],
       "zoom": 3.15,
-      "count": 14
+      "count": 32
     },
     {
       "id": "north-america",
@@ -41,7 +41,7 @@
         38
       ],
       "zoom": 3.15,
-      "count": 3
+      "count": 7
     },
     {
       "id": "africa",
@@ -51,24 +51,205 @@
         8
       ],
       "zoom": 2.75,
-      "count": 3
+      "count": 10
+    },
+    {
+      "id": "south-asia",
+      "label": "南亚",
+      "center": [
+        80,
+        23
+      ],
+      "zoom": 3,
+      "count": 5
+    },
+    {
+      "id": "southeast-asia",
+      "label": "东南亚",
+      "center": [
+        110,
+        8
+      ],
+      "zoom": 3,
+      "count": 2
+    },
+    {
+      "id": "middle-east",
+      "label": "西亚",
+      "center": [
+        48,
+        31
+      ],
+      "zoom": 2.9,
+      "count": 9
+    },
+    {
+      "id": "europe",
+      "label": "欧洲",
+      "center": [
+        18,
+        49
+      ],
+      "zoom": 3.1,
+      "count": 24
+    },
+    {
+      "id": "latin-america",
+      "label": "拉丁美洲",
+      "center": [
+        -72,
+        -8
+      ],
+      "zoom": 2.65,
+      "count": 5
+    },
+    {
+      "id": "oceania",
+      "label": "大洋洲",
+      "center": [
+        145,
+        -24
+      ],
+      "zoom": 2.65,
+      "count": 6
     }
   ],
   "countries": [
     {
-      "id": "加纳",
-      "label": "加纳",
+      "id": "阿根廷",
+      "label": "阿根廷",
+      "count": 1,
+      "areaIds": [
+        "latin-america"
+      ]
+    },
+    {
+      "id": "阿联酋",
+      "label": "阿联酋",
+      "count": 1,
+      "areaIds": [
+        "middle-east"
+      ]
+    },
+    {
+      "id": "阿曼",
+      "label": "阿曼",
+      "count": 1,
+      "areaIds": [
+        "middle-east"
+      ]
+    },
+    {
+      "id": "埃及",
+      "label": "埃及",
+      "count": 4,
+      "areaIds": [
+        "africa"
+      ]
+    },
+    {
+      "id": "澳大利亚",
+      "label": "澳大利亚",
+      "count": 2,
+      "areaIds": [
+        "oceania"
+      ]
+    },
+    {
+      "id": "巴西",
+      "label": "巴西",
+      "count": 1,
+      "areaIds": [
+        "latin-america"
+      ]
+    },
+    {
+      "id": "冰岛",
+      "label": "冰岛",
+      "count": 1,
+      "areaIds": [
+        "europe"
+      ]
+    },
+    {
+      "id": "波多黎各",
+      "label": "波多黎各",
+      "count": 1,
+      "areaIds": [
+        "latin-america"
+      ]
+    },
+    {
+      "id": "朝鲜",
+      "label": "朝鲜",
+      "count": 1,
+      "areaIds": [
+        "east-asia"
+      ]
+    },
+    {
+      "id": "丹麦",
+      "label": "丹麦",
+      "count": 1,
+      "areaIds": [
+        "europe"
+      ]
+    },
+    {
+      "id": "德国",
+      "label": "德国",
+      "count": 4,
+      "areaIds": [
+        "europe"
+      ]
+    },
+    {
+      "id": "刚果",
+      "label": "刚果",
       "count": 1,
       "areaIds": [
         "africa"
       ]
     },
     {
-      "id": "美国",
-      "label": "美国",
-      "count": 2,
+      "id": "韩国",
+      "label": "韩国",
+      "count": 4,
+      "areaIds": [
+        "east-asia"
+      ]
+    },
+    {
+      "id": "加拿大",
+      "label": "加拿大",
+      "count": 1,
       "areaIds": [
         "north-america"
+      ]
+    },
+    {
+      "id": "加纳",
+      "label": "加纳",
+      "count": 2,
+      "areaIds": [
+        "africa"
+      ]
+    },
+    {
+      "id": "罗马尼亚",
+      "label": "罗马尼亚",
+      "count": 1,
+      "areaIds": [
+        "europe"
+      ]
+    },
+    {
+      "id": "美国",
+      "label": "美国",
+      "count": 6,
+      "areaIds": [
+        "north-america",
+        "oceania"
       ]
     },
     {
@@ -80,9 +261,17 @@
       ]
     },
     {
+      "id": "墨西哥",
+      "label": "墨西哥",
+      "count": 1,
+      "areaIds": [
+        "latin-america"
+      ]
+    },
+    {
       "id": "南非",
       "label": "南非",
-      "count": 1,
+      "count": 2,
       "areaIds": [
         "africa"
       ]
@@ -96,6 +285,14 @@
       ]
     },
     {
+      "id": "挪威",
+      "label": "挪威",
+      "count": 2,
+      "areaIds": [
+        "europe"
+      ]
+    },
+    {
       "id": "日本",
       "label": "日本",
       "count": 10,
@@ -104,9 +301,129 @@
       ]
     },
     {
+      "id": "瑞士",
+      "label": "瑞士",
+      "count": 1,
+      "areaIds": [
+        "europe"
+      ]
+    },
+    {
+      "id": "土耳其",
+      "label": "土耳其",
+      "count": 1,
+      "areaIds": [
+        "middle-east"
+      ]
+    },
+    {
+      "id": "危地马拉",
+      "label": "危地马拉",
+      "count": 1,
+      "areaIds": [
+        "latin-america"
+      ]
+    },
+    {
+      "id": "希腊",
+      "label": "希腊",
+      "count": 9,
+      "areaIds": [
+        "europe"
+      ]
+    },
+    {
+      "id": "新西兰",
+      "label": "新西兰",
+      "count": 2,
+      "areaIds": [
+        "oceania"
+      ]
+    },
+    {
+      "id": "叙利亚",
+      "label": "叙利亚",
+      "count": 1,
+      "areaIds": [
+        "middle-east"
+      ]
+    },
+    {
+      "id": "伊拉克",
+      "label": "伊拉克",
+      "count": 2,
+      "areaIds": [
+        "middle-east"
+      ]
+    },
+    {
+      "id": "伊朗",
+      "label": "伊朗",
+      "count": 2,
+      "areaIds": [
+        "middle-east"
+      ]
+    },
+    {
+      "id": "以色列",
+      "label": "以色列",
+      "count": 1,
+      "areaIds": [
+        "middle-east"
+      ]
+    },
+    {
+      "id": "意大利",
+      "label": "意大利",
+      "count": 1,
+      "areaIds": [
+        "europe"
+      ]
+    },
+    {
+      "id": "印度",
+      "label": "印度",
+      "count": 5,
+      "areaIds": [
+        "south-asia"
+      ]
+    },
+    {
+      "id": "印度尼西亚",
+      "label": "印度尼西亚",
+      "count": 1,
+      "areaIds": [
+        "southeast-asia"
+      ]
+    },
+    {
+      "id": "英国",
+      "label": "英国",
+      "count": 4,
+      "areaIds": [
+        "europe"
+      ]
+    },
+    {
+      "id": "越南",
+      "label": "越南",
+      "count": 1,
+      "areaIds": [
+        "southeast-asia"
+      ]
+    },
+    {
+      "id": "智利",
+      "label": "智利",
+      "count": 1,
+      "areaIds": [
+        "oceania"
+      ]
+    },
+    {
       "id": "中国",
       "label": "中国",
-      "count": 4,
+      "count": 17,
       "areaIds": [
         "east-asia"
       ]
@@ -232,6 +549,486 @@
       "count": 1,
       "firstNumber": "20",
       "lastNumber": "20"
+    },
+    {
+      "file": "data/legends/chunks/legends-021.json",
+      "count": 1,
+      "firstNumber": "21",
+      "lastNumber": "21"
+    },
+    {
+      "file": "data/legends/chunks/legends-022.json",
+      "count": 1,
+      "firstNumber": "22",
+      "lastNumber": "22"
+    },
+    {
+      "file": "data/legends/chunks/legends-023.json",
+      "count": 1,
+      "firstNumber": "23",
+      "lastNumber": "23"
+    },
+    {
+      "file": "data/legends/chunks/legends-024.json",
+      "count": 1,
+      "firstNumber": "24",
+      "lastNumber": "24"
+    },
+    {
+      "file": "data/legends/chunks/legends-025.json",
+      "count": 1,
+      "firstNumber": "25",
+      "lastNumber": "25"
+    },
+    {
+      "file": "data/legends/chunks/legends-026.json",
+      "count": 1,
+      "firstNumber": "26",
+      "lastNumber": "26"
+    },
+    {
+      "file": "data/legends/chunks/legends-027.json",
+      "count": 1,
+      "firstNumber": "27",
+      "lastNumber": "27"
+    },
+    {
+      "file": "data/legends/chunks/legends-028.json",
+      "count": 1,
+      "firstNumber": "28",
+      "lastNumber": "28"
+    },
+    {
+      "file": "data/legends/chunks/legends-029.json",
+      "count": 1,
+      "firstNumber": "29",
+      "lastNumber": "29"
+    },
+    {
+      "file": "data/legends/chunks/legends-030.json",
+      "count": 1,
+      "firstNumber": "30",
+      "lastNumber": "30"
+    },
+    {
+      "file": "data/legends/chunks/legends-031.json",
+      "count": 1,
+      "firstNumber": "31",
+      "lastNumber": "31"
+    },
+    {
+      "file": "data/legends/chunks/legends-032.json",
+      "count": 1,
+      "firstNumber": "32",
+      "lastNumber": "32"
+    },
+    {
+      "file": "data/legends/chunks/legends-033.json",
+      "count": 1,
+      "firstNumber": "33",
+      "lastNumber": "33"
+    },
+    {
+      "file": "data/legends/chunks/legends-034.json",
+      "count": 1,
+      "firstNumber": "34",
+      "lastNumber": "34"
+    },
+    {
+      "file": "data/legends/chunks/legends-035.json",
+      "count": 1,
+      "firstNumber": "35",
+      "lastNumber": "35"
+    },
+    {
+      "file": "data/legends/chunks/legends-036.json",
+      "count": 1,
+      "firstNumber": "36",
+      "lastNumber": "36"
+    },
+    {
+      "file": "data/legends/chunks/legends-037.json",
+      "count": 1,
+      "firstNumber": "37",
+      "lastNumber": "37"
+    },
+    {
+      "file": "data/legends/chunks/legends-038.json",
+      "count": 1,
+      "firstNumber": "38",
+      "lastNumber": "38"
+    },
+    {
+      "file": "data/legends/chunks/legends-039.json",
+      "count": 1,
+      "firstNumber": "39",
+      "lastNumber": "39"
+    },
+    {
+      "file": "data/legends/chunks/legends-040.json",
+      "count": 1,
+      "firstNumber": "40",
+      "lastNumber": "40"
+    },
+    {
+      "file": "data/legends/chunks/legends-041.json",
+      "count": 1,
+      "firstNumber": "41",
+      "lastNumber": "41"
+    },
+    {
+      "file": "data/legends/chunks/legends-042.json",
+      "count": 1,
+      "firstNumber": "42",
+      "lastNumber": "42"
+    },
+    {
+      "file": "data/legends/chunks/legends-043.json",
+      "count": 1,
+      "firstNumber": "43",
+      "lastNumber": "43"
+    },
+    {
+      "file": "data/legends/chunks/legends-044.json",
+      "count": 1,
+      "firstNumber": "44",
+      "lastNumber": "44"
+    },
+    {
+      "file": "data/legends/chunks/legends-045.json",
+      "count": 1,
+      "firstNumber": "45",
+      "lastNumber": "45"
+    },
+    {
+      "file": "data/legends/chunks/legends-046.json",
+      "count": 1,
+      "firstNumber": "46",
+      "lastNumber": "46"
+    },
+    {
+      "file": "data/legends/chunks/legends-047.json",
+      "count": 1,
+      "firstNumber": "47",
+      "lastNumber": "47"
+    },
+    {
+      "file": "data/legends/chunks/legends-048.json",
+      "count": 1,
+      "firstNumber": "48",
+      "lastNumber": "48"
+    },
+    {
+      "file": "data/legends/chunks/legends-049.json",
+      "count": 1,
+      "firstNumber": "49",
+      "lastNumber": "49"
+    },
+    {
+      "file": "data/legends/chunks/legends-050.json",
+      "count": 1,
+      "firstNumber": "50",
+      "lastNumber": "50"
+    },
+    {
+      "file": "data/legends/chunks/legends-051.json",
+      "count": 1,
+      "firstNumber": "51",
+      "lastNumber": "51"
+    },
+    {
+      "file": "data/legends/chunks/legends-052.json",
+      "count": 1,
+      "firstNumber": "52",
+      "lastNumber": "52"
+    },
+    {
+      "file": "data/legends/chunks/legends-053.json",
+      "count": 1,
+      "firstNumber": "53",
+      "lastNumber": "53"
+    },
+    {
+      "file": "data/legends/chunks/legends-054.json",
+      "count": 1,
+      "firstNumber": "54",
+      "lastNumber": "54"
+    },
+    {
+      "file": "data/legends/chunks/legends-055.json",
+      "count": 1,
+      "firstNumber": "55",
+      "lastNumber": "55"
+    },
+    {
+      "file": "data/legends/chunks/legends-056.json",
+      "count": 1,
+      "firstNumber": "56",
+      "lastNumber": "56"
+    },
+    {
+      "file": "data/legends/chunks/legends-057.json",
+      "count": 1,
+      "firstNumber": "57",
+      "lastNumber": "57"
+    },
+    {
+      "file": "data/legends/chunks/legends-058.json",
+      "count": 1,
+      "firstNumber": "58",
+      "lastNumber": "58"
+    },
+    {
+      "file": "data/legends/chunks/legends-059.json",
+      "count": 1,
+      "firstNumber": "59",
+      "lastNumber": "59"
+    },
+    {
+      "file": "data/legends/chunks/legends-060.json",
+      "count": 1,
+      "firstNumber": "60",
+      "lastNumber": "60"
+    },
+    {
+      "file": "data/legends/chunks/legends-061.json",
+      "count": 1,
+      "firstNumber": "61",
+      "lastNumber": "61"
+    },
+    {
+      "file": "data/legends/chunks/legends-062.json",
+      "count": 1,
+      "firstNumber": "62",
+      "lastNumber": "62"
+    },
+    {
+      "file": "data/legends/chunks/legends-063.json",
+      "count": 1,
+      "firstNumber": "63",
+      "lastNumber": "63"
+    },
+    {
+      "file": "data/legends/chunks/legends-064.json",
+      "count": 1,
+      "firstNumber": "64",
+      "lastNumber": "64"
+    },
+    {
+      "file": "data/legends/chunks/legends-065.json",
+      "count": 1,
+      "firstNumber": "65",
+      "lastNumber": "65"
+    },
+    {
+      "file": "data/legends/chunks/legends-066.json",
+      "count": 1,
+      "firstNumber": "66",
+      "lastNumber": "66"
+    },
+    {
+      "file": "data/legends/chunks/legends-067.json",
+      "count": 1,
+      "firstNumber": "67",
+      "lastNumber": "67"
+    },
+    {
+      "file": "data/legends/chunks/legends-068.json",
+      "count": 1,
+      "firstNumber": "68",
+      "lastNumber": "68"
+    },
+    {
+      "file": "data/legends/chunks/legends-069.json",
+      "count": 1,
+      "firstNumber": "69",
+      "lastNumber": "69"
+    },
+    {
+      "file": "data/legends/chunks/legends-070.json",
+      "count": 1,
+      "firstNumber": "70",
+      "lastNumber": "70"
+    },
+    {
+      "file": "data/legends/chunks/legends-071.json",
+      "count": 1,
+      "firstNumber": "71",
+      "lastNumber": "71"
+    },
+    {
+      "file": "data/legends/chunks/legends-072.json",
+      "count": 1,
+      "firstNumber": "72",
+      "lastNumber": "72"
+    },
+    {
+      "file": "data/legends/chunks/legends-073.json",
+      "count": 1,
+      "firstNumber": "73",
+      "lastNumber": "73"
+    },
+    {
+      "file": "data/legends/chunks/legends-074.json",
+      "count": 1,
+      "firstNumber": "74",
+      "lastNumber": "74"
+    },
+    {
+      "file": "data/legends/chunks/legends-075.json",
+      "count": 1,
+      "firstNumber": "75",
+      "lastNumber": "75"
+    },
+    {
+      "file": "data/legends/chunks/legends-076.json",
+      "count": 1,
+      "firstNumber": "76",
+      "lastNumber": "76"
+    },
+    {
+      "file": "data/legends/chunks/legends-077.json",
+      "count": 1,
+      "firstNumber": "77",
+      "lastNumber": "77"
+    },
+    {
+      "file": "data/legends/chunks/legends-078.json",
+      "count": 1,
+      "firstNumber": "78",
+      "lastNumber": "78"
+    },
+    {
+      "file": "data/legends/chunks/legends-079.json",
+      "count": 1,
+      "firstNumber": "79",
+      "lastNumber": "79"
+    },
+    {
+      "file": "data/legends/chunks/legends-080.json",
+      "count": 1,
+      "firstNumber": "80",
+      "lastNumber": "80"
+    },
+    {
+      "file": "data/legends/chunks/legends-081.json",
+      "count": 1,
+      "firstNumber": "81",
+      "lastNumber": "81"
+    },
+    {
+      "file": "data/legends/chunks/legends-082.json",
+      "count": 1,
+      "firstNumber": "82",
+      "lastNumber": "82"
+    },
+    {
+      "file": "data/legends/chunks/legends-083.json",
+      "count": 1,
+      "firstNumber": "83",
+      "lastNumber": "83"
+    },
+    {
+      "file": "data/legends/chunks/legends-084.json",
+      "count": 1,
+      "firstNumber": "84",
+      "lastNumber": "84"
+    },
+    {
+      "file": "data/legends/chunks/legends-085.json",
+      "count": 1,
+      "firstNumber": "85",
+      "lastNumber": "85"
+    },
+    {
+      "file": "data/legends/chunks/legends-086.json",
+      "count": 1,
+      "firstNumber": "86",
+      "lastNumber": "86"
+    },
+    {
+      "file": "data/legends/chunks/legends-087.json",
+      "count": 1,
+      "firstNumber": "87",
+      "lastNumber": "87"
+    },
+    {
+      "file": "data/legends/chunks/legends-088.json",
+      "count": 1,
+      "firstNumber": "88",
+      "lastNumber": "88"
+    },
+    {
+      "file": "data/legends/chunks/legends-089.json",
+      "count": 1,
+      "firstNumber": "89",
+      "lastNumber": "89"
+    },
+    {
+      "file": "data/legends/chunks/legends-090.json",
+      "count": 1,
+      "firstNumber": "90",
+      "lastNumber": "90"
+    },
+    {
+      "file": "data/legends/chunks/legends-091.json",
+      "count": 1,
+      "firstNumber": "91",
+      "lastNumber": "91"
+    },
+    {
+      "file": "data/legends/chunks/legends-092.json",
+      "count": 1,
+      "firstNumber": "92",
+      "lastNumber": "92"
+    },
+    {
+      "file": "data/legends/chunks/legends-093.json",
+      "count": 1,
+      "firstNumber": "93",
+      "lastNumber": "93"
+    },
+    {
+      "file": "data/legends/chunks/legends-094.json",
+      "count": 1,
+      "firstNumber": "94",
+      "lastNumber": "94"
+    },
+    {
+      "file": "data/legends/chunks/legends-095.json",
+      "count": 1,
+      "firstNumber": "95",
+      "lastNumber": "95"
+    },
+    {
+      "file": "data/legends/chunks/legends-096.json",
+      "count": 1,
+      "firstNumber": "96",
+      "lastNumber": "96"
+    },
+    {
+      "file": "data/legends/chunks/legends-097.json",
+      "count": 1,
+      "firstNumber": "97",
+      "lastNumber": "97"
+    },
+    {
+      "file": "data/legends/chunks/legends-098.json",
+      "count": 1,
+      "firstNumber": "98",
+      "lastNumber": "98"
+    },
+    {
+      "file": "data/legends/chunks/legends-099.json",
+      "count": 1,
+      "firstNumber": "99",
+      "lastNumber": "99"
+    },
+    {
+      "file": "data/legends/chunks/legends-100.json",
+      "count": 1,
+      "firstNumber": "100",
+      "lastNumber": "100"
     }
   ]
 }

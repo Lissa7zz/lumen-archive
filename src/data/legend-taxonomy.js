@@ -22,6 +22,42 @@ export const legendAreas = [
     label: "非洲",
     center: [15, 8],
     zoom: 2.75
+  },
+  {
+    id: "south-asia",
+    label: "南亚",
+    center: [80, 23],
+    zoom: 3
+  },
+  {
+    id: "southeast-asia",
+    label: "东南亚",
+    center: [110, 8],
+    zoom: 3
+  },
+  {
+    id: "middle-east",
+    label: "西亚",
+    center: [48, 31],
+    zoom: 2.9
+  },
+  {
+    id: "europe",
+    label: "欧洲",
+    center: [18, 49],
+    zoom: 3.1
+  },
+  {
+    id: "latin-america",
+    label: "拉丁美洲",
+    center: [-72, -8],
+    zoom: 2.65
+  },
+  {
+    id: "oceania",
+    label: "大洋洲",
+    center: [145, -24],
+    zoom: 2.65
   }
 ];
 

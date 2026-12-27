@@ -217,13 +217,21 @@
   left: 16px;
   display: flex;
   gap: 2px;
+  max-width: calc(100% - 220px);
   padding: 4px;
+  overflow-x: auto;
   background: rgba(11, 13, 11, 0.9);
   border: 1px solid rgba(245, 242, 233, 0.18);
   backdrop-filter: blur(12px);
+  scrollbar-width: none;
+}
+
+.atlas-areas::-webkit-scrollbar {
+  display: none;
 }
 
 .atlas-areas button {
+  flex: 0 0 auto;
   min-height: 32px;
   padding: 0 12px;
   color: rgba(245, 242, 233, 0.52);
@@ -1222,7 +1230,7 @@
   }
 
   .atlas-heading h1 {
-    font-size: clamp(52px, 15vw, 80px);
+    font-size: 48px;
   }
 
   .atlas-heading__aside {
@@ -1279,6 +1287,7 @@
     right: 10px;
     bottom: 10px;
     left: 10px;
+    max-width: none;
     justify-content: space-between;
     overflow-x: auto;
   }

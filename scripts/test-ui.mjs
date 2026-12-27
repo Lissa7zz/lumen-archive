@@ -136,6 +136,10 @@ async function testHome() {
     "Homepage catalogue count should hydrate to 322"
   );
   assert(
+    document.querySelector("[data-legend-total]")?.textContent === "100",
+    "Homepage legend count should hydrate to 100"
+  );
+  assert(
     document.querySelectorAll("[data-timeline-prev]").length === 0,
     "Legacy timeline slider should be removed"
   );
@@ -243,19 +247,19 @@ async function testLegends() {
   await wait(1500);
 
   assert(
-    document.querySelectorAll("[data-legend-open]").length === 20,
-    "Legend atlas should render twenty indexed stories"
+    document.querySelectorAll("[data-legend-open]").length === 100,
+    "Legend atlas should render one hundred indexed stories"
   );
   assert(
-    document.querySelectorAll("[data-map-area]").length === 4,
+    document.querySelectorAll("[data-map-area]").length === 10,
     "Legend atlas should expose global and regional map shortcuts"
   );
 
   document.querySelector('[data-legend-filter="urban"]').click();
   await wait(50);
   assert(
-    document.querySelectorAll("[data-legend-open]").length === 2,
-    "Urban legend filter should contain two stories"
+    document.querySelectorAll("[data-legend-open]").length === 9,
+    "Urban legend filter should contain nine stories"
   );
 
   const area = document.querySelector("[data-legend-area-filter]");
@@ -304,7 +308,7 @@ async function testStoryReader() {
   await wait(500);
 
   assert(
-    document.querySelectorAll("[data-reader-select]").length >= 20,
+    document.querySelectorAll("[data-reader-select]").length >= 100,
     "Story reader should expose the complete-text catalogue"
   );
   assert(

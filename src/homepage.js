@@ -58,7 +58,7 @@ export function createHomepageMarkup({
         <dl class="home-hero__stats">
           <div><dt>作品</dt><dd data-catalog-total>322</dd></div>
           <div><dt>时间跨度</dt><dd><span data-catalog-year-span>563</span> 年</dd></div>
-          <div><dt>世界异闻</dt><dd>20 则</dd></div>
+          <div><dt>世界异闻</dt><dd><span data-legend-total>100</span> 则</dd></div>
         </dl>
         <a class="home-hero__scroll" href="#manifesto">
           <span>向下翻阅</span>
@@ -187,12 +187,12 @@ export function createHomepageMarkup({
           <p class="home-eyebrow">Story Atlas / 世界异闻</p>
           <h2 id="home-stories-title">把传说放回地图，<br />把全文留给阅读。</h2>
           <p>
-            世界地图按地域汇总日本、中国、美国与非洲的 20 则故事。
+            世界地图按地域汇总全球 100 则故事。
             可缩放、搜索和组合筛选；从地点进入摘要，再打开独立长文页阅读完整重述。
           </p>
           <ul class="home-story-facts">
-            <li><span>20</span><p>则神话、民间怪谈与都市传说</p></li>
-            <li><span>07</span><p>个国家与地区，可聚合缩放</p></li>
+            <li><span data-legend-total>100</span><p>则神话、民间怪谈与都市传说</p></li>
+            <li><span data-legend-country-count>39</span><p>个国家与地区，可聚合缩放</p></li>
             <li><span>1</span><p>个独立全文库，按故事单独载入</p></li>
           </ul>
           <div class="home-stories__actions">
@@ -237,7 +237,7 @@ export function createHomepageMarkup({
             <text x="36" y="605" class="home-map__label">WORLD FOLKLORE INDEX</text>
             <text x="770" y="169" class="home-map__label">EAST ASIA</text>
           </svg>
-          <span class="home-stories__count">20<small>完整故事</small></span>
+          <span class="home-stories__count"><span data-legend-total>100</span><small>完整故事</small></span>
           <span class="home-stories__open">
             查看世界异闻
             <i data-lucide="arrow-right" aria-hidden="true"></i>

@@ -32,7 +32,7 @@ image-processing service.
 - Keyboard controls, fullscreen mode, and a mobile artwork-information drawer
 - Direct links to original Wikimedia Commons and museum records
 - Per-work licensing and attribution documentation
-- A MapLibre-powered story atlas with 20 myths, folk tales, and urban legends
+- A MapLibre-powered story atlas with 100 myths, folk tales, and urban legends
   across East Asia, North America, and Africa
 
 ## Viewer controls
@@ -67,10 +67,10 @@ scrolled.
 ## Story atlas
 
 `/legends.html` uses MapLibre GL JS with a hosted OpenStreetMap-derived vector
-style. Twenty stories across East Asia, North America, and Africa share one
-coordinate-based data file, while the existing index, category filters, and
-detail panel remain usable without the map. Quick-region controls provide a
-reliable alternative to precise map gestures.
+style. One hundred stories across nine cultural regions share coordinate-based
+catalogue data, while the existing index, category filters, and detail panel
+remain usable without the map. Quick-region controls provide a reliable
+alternative to precise map gestures.
 
 The initial page loads only a lightweight catalogue. Story bodies and the
 full-text search index are separate files loaded on demand. MapLibre renders
@@ -151,6 +151,7 @@ src/
   data/artworks.js      artwork records and source links
   data/legend-taxonomy.js  shared story categories and region shortcuts
   data/legends.js       legend records, places, categories, and story text
+  data/legend-expansion*.js  regionally grouped additional legend records
   data/world-collection.json  generated CC0 museum records
   main.js               page rendering, search, timeline, and image viewer
   styles.css            responsive site and viewer styles

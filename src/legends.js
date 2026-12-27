@@ -64,8 +64,8 @@ app.innerHTML = `
           </div>
           <div class="atlas-heading__aside">
             <p>
-              从日本列岛、中国江南到北美边境与非洲大陆，
-              在世界地图上寻找神话、怪谈与都市传说的发生地。
+              从古希腊、两河与日本列岛，到美洲、非洲和大洋洲，
+              在世界地图上寻找 100 则神话、怪谈与都市传说的发生地。
             </p>
             <dl>
               <div><dt>国家 / 地区</dt><dd data-stat-countries>--</dd></div>
@@ -164,7 +164,7 @@ app.innerHTML = `
           </div>
           <p>
             搜索标题、地点、国家和故事正文，也可以组合故事类型、地域与国家筛选。
-            完整正文移至独立故事库，按故事单独载入。
+            100 则故事分布于九个文化区域，完整正文移至独立故事库并按故事单独载入。
           </p>
         </div>
 
@@ -217,7 +217,7 @@ app.innerHTML = `
           </p>
           <p>
             这一版使用 MapLibre GL JS、GeoJSON 聚合图层和托管的 OpenStreetMap
-            派生矢量底图。搜索索引与故事正文分开加载，故事增加时不需要把所有长文本塞进地图代码。
+            派生矢量底图。100 则故事按区域分文件维护，搜索索引与正文分别加载。
           </p>
         </div>
       </section>
@@ -807,6 +807,7 @@ function markMapReady() {
   if (state.mapLoaded) return;
   state.mapLoaded = true;
   window.clearTimeout(state.mapLoadTimer);
+  shell.classList.remove("has-map-error");
   shell.classList.add("is-map-ready");
   mapLoader.classList.add("is-hidden");
 }

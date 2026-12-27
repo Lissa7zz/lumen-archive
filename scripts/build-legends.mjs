@@ -2,6 +2,7 @@ import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { marked } from "marked";
 import { legends } from "../src/data/legends.js";
+import { expandedLegends } from "../src/data/legend-expansion.js";
 import {
   legendAreas,
   legendCategories
@@ -17,6 +18,7 @@ const contentPath = path.join(
   "world-legends.md"
 );
 const chunkSize = 1;
+const allLegends = [...legends, ...expandedLegends];
 const categoryIds = new Set(legendCategories.map((category) => category.id));
 const areaIds = new Set(legendAreas.map((area) => area.id));
 const ids = new Set();
@@ -87,7 +89,35 @@ if (expandedSections.size !== legends.length) {
   );
 }
 
-for (const legend of legends) {
+for (const legend of expandedLegends) {
+  const markdown = [
+    legend.lead,
+    ...legend.story,
+    `**流传注记**：${legend.note}`
+  ].join("\n\n");
+  expandedSections.set(legend.number, {
+    title: legend.title,
+    titleAlt: legend.titleAlt,
+    motif: legend.motif,
+    coordinateLabel: `${Math.abs(legend.latitude).toFixed(2)}° ${
+      legend.latitude >= 0 ? "N" : "S"
+    } / ${Math.abs(legend.longitude).toFixed(2)}° ${
+      legend.longitude >= 0 ? "E" : "W"
+    }`,
+    span: legend.period,
+    markdown,
+    html: marked.parse(markdown, { gfm: true }),
+    plainText: markdown
+      .replace(/[*_`>#]/g, "")
+      .replace(/\[|\]/g, "")
+      .replace(/\s+/g, " ")
+      .trim(),
+    latitude: legend.latitude,
+    longitude: legend.longitude
+  });
+}
+
+for (const legend of allLegends) {
   if (!legend.id || ids.has(legend.id)) {
     throw new Error(`Duplicate or missing legend id: ${legend.id}`);
   }
@@ -133,11 +163,11 @@ const chunks = [];
 const catalog = [];
 const searchIndex = [];
 
-for (let offset = 0; offset < legends.length; offset += chunkSize) {
+for (let offset = 0; offset < allLegends.length; offset += chunkSize) {
   const number = chunks.length + 1;
   const fileName = `legends-${String(number).padStart(3, "0")}.json`;
   const file = `data/legends/chunks/${fileName}`;
-  const chunkLegends = legends.slice(offset, offset + chunkSize);
+  const chunkLegends = allLegends.slice(offset, offset + chunkSize);
   const chunkRecords = chunkLegends.map((legend) => {
     const expanded = expandedSections.get(legend.number);
     return {
@@ -227,10 +257,10 @@ for (let offset = 0; offset < legends.length; offset += chunkSize) {
   }
 }
 
-const countryCounts = [...new Set(legends.map((legend) => legend.country))]
+const countryCounts = [...new Set(allLegends.map((legend) => legend.country))]
   .sort((first, second) => first.localeCompare(second, "zh-CN"))
   .map((country) => {
-    const countryLegends = legends.filter(
+    const countryLegends = allLegends.filter(
       (legend) => legend.country === country
     );
     return {
@@ -242,16 +272,16 @@ const countryCounts = [...new Set(legends.map((legend) => legend.country))]
   });
 
 const manifest = {
-  total: legends.length,
+  total: allLegends.length,
   chunkSize,
   countryCount: countryCounts.length,
   categories: legendCategories.map((category) => ({
     ...category,
-    count: legends.filter((legend) => legend.category === category.id).length
+    count: allLegends.filter((legend) => legend.category === category.id).length
   })),
   areas: legendAreas.map((area) => ({
     ...area,
-    count: legends.filter((legend) => legend.area === area.id).length
+    count: allLegends.filter((legend) => legend.area === area.id).length
   })),
   countries: countryCounts,
   chunks
@@ -271,6 +301,6 @@ await writeFile(
 );
 
 console.log(
-  `Generated ${legends.length} legend records, ${chunks.length} story chunks, ` +
+  `Generated ${allLegends.length} legend records, ${chunks.length} story chunks, ` +
     `and a ${searchIndex.length}-record legend search index`
 );

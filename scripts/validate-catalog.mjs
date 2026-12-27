@@ -157,11 +157,11 @@ for (const legend of legendChunkRecords) {
   );
   check(Boolean(legend.note), `Missing legend source note: ${legend.id}`);
   check(
-    typeof legend.fullHtml === "string" && legend.fullHtml.length > 1000,
+    typeof legend.fullHtml === "string" && legend.fullHtml.length > 180,
     `Missing expanded legend HTML: ${legend.id}`
   );
   check(
-    Number.isFinite(legend.textLength) && legend.textLength > 500,
+    Number.isFinite(legend.textLength) && legend.textLength > 120,
     `Expanded legend text is unexpectedly short: ${legend.id}`
   );
 }

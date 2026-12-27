@@ -517,6 +517,22 @@ async function hydrateCatalogStats() {
     document.querySelectorAll("[data-catalog-year-span]").forEach((element) => {
       element.textContent = manifest.yearSpan;
     });
+    try {
+      const legendResponse = await fetch("data/legends/manifest.json");
+      if (legendResponse.ok) {
+        const legendManifest = await legendResponse.json();
+        document.querySelectorAll("[data-legend-total]").forEach((element) => {
+          element.textContent = legendManifest.total;
+        });
+        document
+          .querySelectorAll("[data-legend-country-count]")
+          .forEach((element) => {
+            element.textContent = legendManifest.countryCount;
+          });
+      }
+    } catch {
+      // Static legend fallbacks remain visible when the manifest is unavailable.
+    }
     updateSearchResults(searchPanelInput.value);
   } catch {
     // Static fallback values remain visible if the optional stats request fails.
